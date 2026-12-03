@@ -102,13 +102,32 @@ button {
 }
 
 .lang-switch {
+  position: relative;
   display: inline-flex;
   padding: 4px;
   border-radius: var(--radius-pill);
   background: var(--surface);
+  isolation: isolate;
+}
+
+.lang-switch__thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: 32px;
+  width: 42px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  box-shadow: 0 6px 16px rgba(20, 20, 18, 0.16);
+  transform: translateX(0);
+  transition: transform 0.38s var(--ease), width 0.38s var(--ease);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .lang-switch button {
+  position: relative;
+  z-index: 1;
   min-width: 42px;
   height: 32px;
   border-radius: var(--radius-pill);
@@ -116,12 +135,22 @@ button {
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--muted);
-  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+  background: transparent;
+  transition: color 0.28s var(--ease);
 }
 
 .lang-switch button.is-active {
-  background: var(--ink);
+  background: transparent;
   color: #fff;
+}
+
+.lang-fade-target {
+  transition: opacity 0.22s var(--ease), filter 0.22s var(--ease);
+}
+
+html.lang-switching .lang-fade-target {
+  opacity: 0.28;
+  filter: blur(0.4px);
 }
 
 .year-tag {

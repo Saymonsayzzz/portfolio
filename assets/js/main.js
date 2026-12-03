@@ -16,6 +16,29 @@
     return (dict[lang] && dict[lang][key]) || (dict.en && dict.en[key]) || key;
   }
 
+  function syncLangSwitch() {
+    document.querySelectorAll(".lang-switch").forEach((sw) => {
+      sw.dataset.lang = lang;
+      let thumb = sw.querySelector(".lang-switch__thumb");
+      if (!thumb) {
+        thumb = document.createElement("span");
+        thumb.className = "lang-switch__thumb";
+        thumb.setAttribute("aria-hidden", "true");
+        sw.prepend(thumb);
+      }
+      const active = sw.querySelector(`button[data-lang="${lang}"]`);
+      sw.querySelectorAll("button").forEach((btn) => {
+        const on = btn.dataset.lang === lang;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!active) return;
+      const pad = parseFloat(getComputedStyle(sw).paddingLeft) || 4;
+      thumb.style.width = `${active.offsetWidth}px`;
+      thumb.style.transform = `translateX(${Math.max(0, active.offsetLeft - pad)}px)`;
+    });
+  }
+
   function applyCommon() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -27,9 +50,7 @@
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
       el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
     });
-    document.querySelectorAll(".lang-switch button").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.lang === lang);
-    });
+    syncLangSwitch();
   }
 
   function applyCasePage() {
@@ -46,17 +67,38 @@
     if (title) document.title = `${title} · ${t("brand")}`;
   }
 
+  function markFadeTargets() {
+    document.querySelectorAll("main, .footer__inner, .footer__bar, .brand, .year-tag").forEach((el) => {
+      el.classList.add("lang-fade-target");
+    });
+  }
+
+  let langTimer = 0;
   function setLang(next) {
+    if (!next || next === lang) {
+      syncLangSwitch();
+      return;
+    }
+    clearTimeout(langTimer);
+    document.documentElement.classList.add("lang-switching");
     lang = next;
     localStorage.setItem(STORAGE_KEY, lang);
-    applyCommon();
-    applyCasePage();
+    syncLangSwitch();
+    langTimer = window.setTimeout(() => {
+      applyCommon();
+      applyCasePage();
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove("lang-switching");
+      });
+    }, 140);
   }
 
   function setupLangSwitch() {
+    markFadeTargets();
     document.querySelectorAll(".lang-switch button").forEach((btn) => {
       btn.addEventListener("click", () => setLang(btn.dataset.lang));
     });
+    window.addEventListener("resize", syncLangSwitch);
   }
 
   function setupCopyMail() {
