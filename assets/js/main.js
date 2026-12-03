@@ -1,4 +1,6 @@
 (function () {
+  document.documentElement.classList.add("js");
+
   const STORAGE_KEY = "portfolio-lang";
   const dict = window.PORTFOLIO_I18N;
   const caseDict = window.CASE_I18N || {};
@@ -149,15 +151,16 @@
         const transition = document.startViewTransition(() => {
           lang = next;
           applyLocale();
+          playHeroScramble();
         });
         await transition.finished;
       } catch {
         lang = next;
         localStorage.setItem(STORAGE_KEY, lang);
         applyLocale();
+        playHeroScramble();
       }
       document.documentElement.classList.remove("lang-vt");
-      playHeroScramble();
       langBusy = false;
       return;
     }
@@ -361,12 +364,21 @@
     title.textContent = t("hello");
     lead.textContent = t("lead");
 
-    if (prefersReducedMotion()) return;
+    const reveal = () => {
+      title.classList.add("is-decode-on");
+      lead.classList.add("is-decode-on");
+    };
+
+    if (prefersReducedMotion()) {
+      reveal();
+      return;
+    }
 
     const run = () => {
       if (token !== scrambleToken) return;
       title.textContent = t("hello");
       lead.textContent = t("lead");
+      reveal();
       const glyphs = SCRAMBLE_GLYPHS[lang] || SCRAMBLE_GLYPHS.en;
       decodeScramble([title, lead], glyphs, token);
     };

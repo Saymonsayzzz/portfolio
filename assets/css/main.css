@@ -305,6 +305,11 @@ html.lang-switching .lang-fade-target {
   color: var(--ink-soft);
 }
 
+html.js .hero h1:not(.is-decode-on),
+html.js .hero-lead:not(.is-decode-on) {
+  visibility: hidden;
+}
+
 /* Scramble decode: unsettled glyphs dim, settled take parent color */
 .hero .sw {
   display: inline-block;
