@@ -422,7 +422,7 @@ html.lang-switching .lang-fade-target {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 24px 22px 0;
+  padding: 0 22px;
   color: inherit;
   border: 1px solid rgba(22, 22, 22, 0.04);
 }
@@ -440,7 +440,7 @@ html.lang-switching .lang-fade-target {
 .case-card__visual img {
   display: block;
   width: min(100%, 520px);
-  height: 268px;
+  height: 292px;
   object-fit: cover;
   object-position: top center;
   border-radius: 12px 12px 0 0;
@@ -880,11 +880,11 @@ html.lang-switching .lang-fade-target {
   .case-card__visual {
     height: 260px;
     min-height: 260px;
-    padding: 18px 16px 0;
+    padding: 0 16px;
   }
 
   .case-card__visual img {
-    height: 220px;
+    height: 244px;
   }
 
   .case-meta,
