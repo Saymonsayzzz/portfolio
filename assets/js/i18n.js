@@ -20,7 +20,7 @@ window.PORTFOLIO_I18N = {
     // Kassa card
     kassaTitle: "Касса, деньги 2 бренда",
     kassaImpact:
-      "Редизайн кассы трейдинговой платформы: вывод и история с первого экрана, депозит в удобном порядке. Конверсия в первый депозит — 26,4% и 25,0% на двух брендах.",
+      "Редизайн кассы трейдинговой платформы: вывод и история с первого экрана, депозит в удобном порядке.",
     kassaRole: "Product Designer",
     kassaCompany: "Karuna",
     kassaTime: "2025–2026",
@@ -31,7 +31,7 @@ window.PORTFOLIO_I18N = {
     // Challenge card
     challengeTitle: "Дуолинго с деньгами",
     challengeImpact:
-      "Ежедневный челлендж с кешбеком: семидневная серия, награду нужно забирать самому. Цель — поднять 7-дневную торговлю с 9,8% до 13%.",
+      "Ежедневный челлендж с кешбеком: семидневная серия, награду нужно забирать самому.",
     challengeRole: "Product Designer",
     challengeCompany: "Karuna",
     challengeTime: "2025–2026",
@@ -42,7 +42,7 @@ window.PORTFOLIO_I18N = {
     // Partner card
     partnerTitle: "Партнерский каминг-аут",
     partnerImpact:
-      "Редизайн Home кабинета партнёров: у новичков шаги и калькулятор, у опытных — метрики. +25% партнёров с первым FTD, −22% обращений «что делать».",
+      "Редизайн Home кабинета партнёров: у новичков шаги и калькулятор, у опытных — метрики.",
     partnerRole: "Product Designer",
     partnerCompany: "Karuna",
     partnerTime: "2025–2026",
@@ -71,7 +71,7 @@ window.PORTFOLIO_I18N = {
     footerLead: "If you’d like to talk about a product or dig into a case — reach out.",
     kassaTitle: "Cashier, money · 2 brands",
     kassaImpact:
-      "Cashier redesign for a trading platform: withdrawal and history on the first screen, deposit in a clearer order. First-deposit conversion hit 26.4% and 25.0% across two brands.",
+      "Cashier redesign for a trading platform: withdrawal and history on the first screen, deposit in a clearer order.",
     kassaRole: "Product Designer",
     kassaCompany: "Karuna",
     kassaTime: "2025–2026",
@@ -81,7 +81,7 @@ window.PORTFOLIO_I18N = {
     kassaMetric2Label: "1st deposit · brand 1",
     challengeTitle: "Duolingo with money",
     challengeImpact:
-      "Daily cashback challenge as a seven-day streak you claim yourself. Target: lift 7-day consecutive trading from 9.8% to 13%.",
+      "Daily cashback challenge as a seven-day streak you claim yourself.",
     challengeRole: "Product Designer",
     challengeCompany: "Karuna",
     challengeTime: "2025–2026",
@@ -91,7 +91,7 @@ window.PORTFOLIO_I18N = {
     challengeMetric2Label: "trading days / month",
     partnerTitle: "Partner coming-out",
     partnerImpact:
-      "Partner cabinet Home redesign: newcomers get steps and an earnings calculator; active partners get metrics. +25% partners with a first FTD, −22% “what next?” tickets.",
+      "Partner cabinet Home redesign: newcomers get steps and an earnings calculator; active partners get metrics.",
     partnerRole: "Product Designer",
     partnerCompany: "Karuna",
     partnerTime: "2025–2026",
