@@ -14,4 +14,4 @@ Open `http://127.0.0.1:8765/`.
 
 - Cases + screens: `Saymonsayzzz/simon`
 - Photo + CV: `public/CV_Semyon_Shevchenko.pdf` from `simon`
-- CTA: `saymonsayzzz@gmail.com`, Telegram `@saymonsayzzz`, CV PDF (no LinkedIn)
+- CTA: `sem.shev2002@gmail.com`, Telegram `@saymonsayzzz`, CV PDF (no LinkedIn)
