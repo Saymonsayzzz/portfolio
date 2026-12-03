@@ -295,6 +295,7 @@ window.CASE_I18N = {
       challengeTitle: "4 из 5 новых партнёров за 60 дней не приводили ни одного депозитора",
       challengeBody:
         "Старая главная отдавала первый экран онбординг-баннеру и четырём одинаковым офферам с «Activate offer». Статистика была ниже. Новичок видел неактивные офферы и писал менеджеру.",
+      beforeCaption: "Страница Home до редизайна",
       quote: "Как дать новичку понятный первый шаг и реалистичный доход, а партнёру с трафиком — его цифры — на одной странице?",
       researchEyebrow: "Исследование",
       researchTitle: "Одна страница обслуживала две разные задачи",
@@ -336,6 +337,7 @@ window.CASE_I18N = {
       challengeTitle: "4 of 5 new partners brought zero depositors in 60 days",
       challengeBody:
         "The old Home gave the first screen to an onboarding banner and four identical offers with “Activate offer.” Stats sat below. Newcomers saw inactive offers and messaged a manager.",
+      beforeCaption: "Home page before the redesign",
       quote: "How do we give newcomers a clear first step and realistic earnings — and active partners their numbers — on one page?",
       researchEyebrow: "Research",
       researchTitle: "One page was serving two different jobs",
