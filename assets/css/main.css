@@ -20,7 +20,10 @@
   --wrap: min(760px, calc(100% - 40px));
   --wrap-wide: min(1120px, calc(100% - 40px));
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font: "Outfit", "Segoe UI", sans-serif;
+  --font: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "SF Pro Display", "SF Pro Text", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 *,
@@ -31,6 +34,18 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+.brand,
+.hero h1,
+.case-card__body h2,
+.case-title-block h1,
+.case-section h2,
+.footer__inner h2 {
+  font-family: var(--font-display);
 }
 
 body {
