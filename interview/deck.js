@@ -1,296 +1,421 @@
 (() => {
-  const I18N = {
+  const UI = {
     ru: {
       brand: "Семён Шевченко",
-      deckLabel: "Interview decks ’26",
-      jumpCover: "Старт",
+      deckLabel: "Interview · 3 cases",
+      jumpHub: "Обзор",
       jumpKassa: "Касса",
-      jumpChallenge: "Challenge",
-      jumpPartner: "Partner",
+      jumpChallenge: "Челлендж",
+      jumpHome: "Partner",
       coverEyebrow: "Product design · interview",
-      coverTitle: "Три кейса. Одна линия мысли: где пользователь застревает — и что с этим сделать",
-      coverLead: "Касса · Daily challenge · Partner Home. Problem → insight → solution → metrics.",
+      coverTitle: "Три кейса с полным контекстом",
+      coverLead:
+        "Касса · Ежедневный челлендж · Partner Home. Внутри каждого раздела — problem → research → bets → decisions → solution visuals → results.",
       coverRole: "Product Designer · 5+ лет · fintech / payments / complex web",
-      coverHint: "← → или клик · F для fullscreen",
-      agendaEyebrow: "План",
-      agendaTitle: "Порядок на 15–20 минут",
-      agenda1t: "Касса",
-      agenda1d: "Trust до депозита · live · конверсия FTD",
-      agenda2t: "Daily challenge",
-      agenda2d: "Streak + claim · в разработке · цели retention",
-      agenda3t: "Partner Home",
-      agenda3d: "Сегментация новичок / активный · +25% FTD",
-      labelRole: "Роль",
-      labelTimeline: "Срок",
-      "k.title": "Сначала показать, как вывести. Потом просить внести",
-      "k.lead": "Редизайн кассы: вывод и история с первого экрана, депозит через метод → сумма.",
-      "k.role": "Product Designer · end to end",
-      "k.timeline": "Live с июня 2026 · 2 бренда",
-      "k.challengeEyebrow": "Проблема",
-      "k.challengeTitle": "3 из 4 новичков не вносили первый депозит в месяц регистрации",
-      "k.challengeBody":
-        "Старая модалка показывала только пополнение. Вывод и история жили отдельно. 58% открывших кассу уходили, не дойдя до формы.",
-      "k.quote": "«Я вижу, куда положить деньги, но не вижу, как их забрать. Так выглядят скамы»",
-      "k.insightEyebrow": "Инсайт",
-      "k.insightTitle": "Доверие нужно показать раньше, чем просить деньги",
-      "k.insightBody":
-        "Гипотеза 1: вывод и история на первом экране → рост FTD на том же трафике. Гипотеза 2: метод до суммы → меньше срывов на оплате.",
-      "k.researchNote": "Аналитика drop-off + 12 интервью · 3 гео",
-      "k.solutionEyebrow": "Решение",
-      "k.solutionTitle": "Три вкладки с первого экрана и порядок «метод → сумма»",
-      "k.s1Title": "01 · Вывод и история рядом",
-      "k.s1Body": "Deposit / Withdrawals / History видны сразу — не нужно искать «как забрать».",
-      "k.s2Title": "02 · Сначала способ, потом сумма",
-      "k.s2Body": "Пользователь выбирает метод до суммы, без тупика в лимитах.",
-      "k.s3Title": "03 · Бонусы без шума",
-      "k.s3Body": "Акции остаются в сценарии, но не перекрывают доверие.",
-      "k.resultsEyebrow": "Результаты",
-      "k.resultsTitle": "Конверсия в первый депозит на двух брендах",
-      "k.m1": "26,4%",
-      "k.m1l": "1-й депозит · бренд 2 (было 25,2% при том же трафике)",
-      "k.m2": "25,0%",
-      "k.m2l": "1-й депозит · бренд 1 (было 15,5% при меньшем объёме)",
-      "k.m3": "≈135",
-      "k.m3l": "экранов в макете · desktop + mobile web",
-      "c.title": "Награда за сегодня. Повод вернуться завтра",
-      "c.lead": "Кешбек → семидневная серия: награда каждый день, claim руками.",
-      "c.role": "Product Designer",
-      "c.timeline": "В разработке · 2025–2026",
-      "c.challengeEyebrow": "Проблема",
-      "c.challengeTitle": "Только 9,8% трейдеров торговали 7 дней подряд",
-      "c.challengeBody":
-        "В среднем трейдер торговал 4,5 дня в месяц. Ежедневный и еженедельный кешбек приходил без связи с действием и не становился привычкой.",
-      "c.quote": "Как превратить кешбек, который трейдер и так получает, в повод открыть платформу завтра?",
-      "c.insightEyebrow": "Инсайт",
-      "c.insightTitle": "Серия и внутренняя валюта важнее пассивного кешбека",
-      "c.insightBody":
-        "В основе — streak и монеты. Кешбек идёт дополнением: «забрал монетки, а ещё кешбек». Награду нужно забирать самому.",
-      "c.researchBody":
-        "Discovery: строгий / игровой / минимальный. Кешбек не может быть главной наградой — он не растёт день ото дня.",
-      "c.solutionEyebrow": "Решение",
-      "c.solutionTitle": "Семидневная серия с обязательным claim",
-      "c.s1Title": "01 · Карточка дня",
-      "c.s1Body": "Процент, серия, таймер и прогресс — статус за секунду.",
-      "c.s2Title": "02 · Claim руками",
-      "c.s2Body": "Серия связана с действием, а не с пушем.",
-      "c.s3Title": "03 · Состояния статусов",
-      "c.s3Body": "С кешбеком и без — без пустых обещаний.",
-      "c.resultsEyebrow": "Цели",
-      "c.resultsTitle": "Сдвиги, которые должна дать механика",
-      "c.resultsNote": "Не live — база октября 2025 и целевые метрики.",
-      "c.m1": "9,8%→13%",
-      "c.m1l": "торгуют 7 дней подряд",
-      "c.m2": "54,3%→60%",
-      "c.m2l": "торгуют хотя бы 2 дня подряд",
-      "c.m3": "4,5→5,5",
-      "c.m3l": "торговых дней в месяц на трейдера",
-      "p.title": "Новичку — первый шаг. Партнёру — его цифры",
-      "p.lead": "Home кабинета: сегментация по FTD — шаги и калькулятор vs ключевые метрики.",
-      "p.role": "Product Designer",
-      "p.timeline": "Live с апреля 2026",
-      "p.challengeEyebrow": "Проблема",
-      "p.challengeTitle": "4 из 5 новых партнёров за 60 дней не приводили ни одного депозитора",
-      "p.challengeBody":
-        "Старая главная отдавала первый экран баннеру и четырём одинаковым офферам. Статистика была ниже. Новичок писал менеджеру.",
-      "p.quote":
-        "Как дать новичку понятный первый шаг и реалистичный доход, а партнёру с трафиком — его цифры — на одной странице?",
-      "p.insightEyebrow": "Инсайт",
-      "p.insightTitle": "Новичку — «что делать». Опытному — «как идут дела»",
-      "p.insightBody":
-        "Каталог офферов не отвечает ни на один из этих вопросов в момент входа. Страница должна перестраиваться по сегменту.",
-      "p.researchNote": "Каждое 4-е обращение новичка · 8 интервью со стримерами",
-      "p.solutionEyebrow": "Решение",
-      "p.solutionTitle": "Сегментация Home по FTD и понятный путь новичка",
-      "p.s1Title": "01 · Шаги для новичков",
-      "p.s1Body": "Пока FTD < 5, сверху — что делать дальше и калькулятор дохода.",
-      "p.s2Title": "02 · Метрики для активных",
-      "p.s2Body": "Партнёры с трафиком сразу видят ключевые цифры.",
-      "p.s3Title": "03 · Меньше тикетов",
-      "p.s3Body": "Ожидания и следующий шаг на Home снижают «белое пятно».",
-      "p.resultsEyebrow": "Результаты",
-      "p.resultsTitle": "Больше первых FTD при том же качестве старта",
-      "p.m1": "109",
-      "p.m1l": "партнёров с 1-м FTD / мес (было 87: +25%)",
-      "p.m2": "56%",
-      "p.m2l": "новичков копируют ссылку за 2 недели — как раньше, при потоке ×2,5",
-      "p.m3": "−22%",
-      "p.m3l": "обращения «что делать?» / «почему $0» (цель −30%)",
+      coverHint: "1 / 2 / 3 — раздел · ← → слайды · F fullscreen",
+      indexEyebrow: "Разделы",
+      indexTitle: "Переключайтесь между кейсами в шапке",
+      indexHint: "Каждый раздел — отдельная глава презентации. Стрелки листают только внутри неё.",
+      role: "Роль",
+      product: "Продукт",
+      team: "Команда",
+      status: "Статус",
+      problem: "Проблема",
+      research: "Исследование",
+      insight: "Инсайт",
+      decisions: "Решения",
+      solution: "Решение",
+      results: "Результаты",
+      timeline: "Таймлайн",
+      now: "Сейчас",
+      chose: "Выбрали",
+      dropped: "Отказались",
+      why: "Почему",
+      metrics: "Метрики",
       closeEyebrow: "Спасибо",
-      closeTitle: "Готов разобрать любой кейс глубже — или открыть портфолио целиком",
+      closeTitle: "Готов разобрать любой раздел глубже",
       closePortfolio: "Портфолио →",
+      sectionHub: "Обзор",
+      sectionKassa: "01 · Касса",
+      sectionChallenge: "02 · Челлендж",
+      sectionHome: "03 · Partner",
+      titles: {
+        kassa: "Сначала показать, как вывести. Потом просить внести",
+        challenge: "Награда за сегодня. Повод вернуться завтра",
+        home: "Новичку — первый шаг. Партнёру — его цифры",
+      },
     },
     en: {
       brand: "Semyon Shevchenko",
-      deckLabel: "Interview decks ’26",
-      jumpCover: "Start",
+      deckLabel: "Interview · 3 cases",
+      jumpHub: "Overview",
       jumpKassa: "Cashier",
       jumpChallenge: "Challenge",
-      jumpPartner: "Partner",
+      jumpHome: "Partner",
       coverEyebrow: "Product design · interview",
-      coverTitle: "Three cases. One through-line: where users get stuck — and what to do about it",
-      coverLead: "Cashier · Daily challenge · Partner Home. Problem → insight → solution → metrics.",
+      coverTitle: "Three cases with full context",
+      coverLead:
+        "Cashier · Daily challenge · Partner Home. Inside each section: problem → research → bets → decisions → solution visuals → results.",
       coverRole: "Product Designer · 5+ years · fintech / payments / complex web",
-      coverHint: "← → or click · F for fullscreen",
-      agendaEyebrow: "Agenda",
-      agendaTitle: "A 15–20 minute arc",
-      agenda1t: "Cashier",
-      agenda1d: "Trust before deposit · live · FTD conversion",
-      agenda2t: "Daily challenge",
-      agenda2d: "Streak + claim · in development · retention targets",
-      agenda3t: "Partner Home",
-      agenda3d: "Newcomer / active segmentation · +25% FTD",
-      labelRole: "Role",
-      labelTimeline: "Timeline",
-      "k.title": "Show how to withdraw first. Then ask to deposit",
-      "k.lead": "Cashier redesign: withdrawal and history on screen one, deposit via method → amount.",
-      "k.role": "Product Designer · end to end",
-      "k.timeline": "Live since June 2026 · 2 brands",
-      "k.challengeEyebrow": "Challenge",
-      "k.challengeTitle": "3 of 4 newcomers didn’t make a first deposit in the signup month",
-      "k.challengeBody":
-        "The old modal only showed top-up. Withdrawal and history lived elsewhere. 58% who opened the cashier left before the form.",
-      "k.quote": "“I can see where to put money, but not how to take it out. That’s how scams look.”",
-      "k.insightEyebrow": "Insight",
-      "k.insightTitle": "Trust has to appear before you ask for money",
-      "k.insightBody":
-        "Hypothesis 1: withdrawal + history on the first screen → higher FTD on the same traffic. Hypothesis 2: method before amount → less drop-off at payment.",
-      "k.researchNote": "Drop-off analytics + 12 interviews · 3 geos",
-      "k.solutionEyebrow": "Solution",
-      "k.solutionTitle": "Three tabs from the first screen and a method → amount order",
-      "k.s1Title": "01 · Withdrawal and history nearby",
-      "k.s1Body": "Deposit / Withdrawals / History visible immediately.",
-      "k.s2Title": "02 · Method first, amount second",
-      "k.s2Body": "Pick a method before amount — avoid dead-end limits.",
-      "k.s3Title": "03 · Bonuses without noise",
-      "k.s3Body": "Promos stay in the flow without covering trust.",
-      "k.resultsEyebrow": "Results",
-      "k.resultsTitle": "First-deposit conversion across two brands",
-      "k.m1": "26.4%",
-      "k.m1l": "1st deposit · brand 2 (was 25.2% on the same traffic)",
-      "k.m2": "25.0%",
-      "k.m2l": "1st deposit · brand 1 (was 15.5% with lower volume)",
-      "k.m3": "~135",
-      "k.m3l": "screens in the layout · desktop + mobile web",
-      "c.title": "A reward for today. A reason to return tomorrow",
-      "c.lead": "Cashback → a seven-day streak: a reward each day, claimed by hand.",
-      "c.role": "Product Designer",
-      "c.timeline": "In development · 2025–2026",
-      "c.challengeEyebrow": "Challenge",
-      "c.challengeTitle": "Only 9.8% of traders traded 7 days in a row",
-      "c.challengeBody":
-        "Average trader traded 4.5 days a month. Daily and weekly cashback arrived without tying to an action, so it never became a habit.",
-      "c.quote": "How do we turn cashback traders already get into a reason to open the platform tomorrow?",
-      "c.insightEyebrow": "Insight",
-      "c.insightTitle": "Streak and in-app currency beat passive cashback",
-      "c.insightBody":
-        "The core is the streak and coins. Cashback is additive: “claimed coins — and cashback too.” Rewards must be claimed manually.",
-      "c.researchBody":
-        "Discovery: strict / playful / minimal. Cashback can’t be the main reward — it doesn’t grow day by day.",
-      "c.solutionEyebrow": "Solution",
-      "c.solutionTitle": "A seven-day streak with a required claim",
-      "c.s1Title": "01 · Day card",
-      "c.s1Body": "Rate, streak, timer, and progress — status in a second.",
-      "c.s2Title": "02 · Manual claim",
-      "c.s2Body": "The streak ties to action, not a push.",
-      "c.s3Title": "03 · Status states",
-      "c.s3Body": "With and without cashback — no empty promises.",
-      "c.resultsEyebrow": "Targets",
-      "c.resultsTitle": "Shifts the mechanic should deliver",
-      "c.resultsNote": "Not live yet — Oct 2025 baseline and target metrics.",
-      "c.m1": "9.8%→13%",
-      "c.m1l": "trade 7 days in a row",
-      "c.m2": "54.3%→60%",
-      "c.m2l": "trade at least 2 days in a row",
-      "c.m3": "4.5→5.5",
-      "c.m3l": "trading days per month per trader",
-      "p.title": "A first step for newcomers. Numbers for partners",
-      "p.lead": "Partner Home: FTD segmentation — steps + calculator vs key metrics.",
-      "p.role": "Product Designer",
-      "p.timeline": "Live since April 2026",
-      "p.challengeEyebrow": "Challenge",
-      "p.challengeTitle": "4 of 5 new partners brought zero depositors in 60 days",
-      "p.challengeBody":
-        "The old Home gave the first screen to a banner and four identical offers. Stats sat below. Newcomers messaged a manager.",
-      "p.quote":
-        "How do we give newcomers a clear first step and realistic earnings — and active partners their numbers — on one page?",
-      "p.insightEyebrow": "Insight",
-      "p.insightTitle": "Newcomers need “what to do.” Actives need “how am I doing?”",
-      "p.insightBody":
-        "An offer catalog answers neither at entry. The page has to reassemble by partner segment.",
-      "p.researchNote": "Every 4th newcomer ticket · 8 streamer interviews",
-      "p.solutionEyebrow": "Solution",
-      "p.solutionTitle": "Home segmented by FTD with a clear newcomer path",
-      "p.s1Title": "01 · Steps for newcomers",
-      "p.s1Body": "While FTD < 5, top shows next actions and an earnings calculator.",
-      "p.s2Title": "02 · Metrics for actives",
-      "p.s2Body": "Partners with traffic see key numbers immediately.",
-      "p.s3Title": "03 · Fewer tickets",
-      "p.s3Body": "Expectations and next steps on Home reduce the blank spot.",
-      "p.resultsEyebrow": "Results",
-      "p.resultsTitle": "More first FTDs without losing starter quality",
-      "p.m1": "109",
-      "p.m1l": "partners with a 1st FTD / month (was 87: +25%)",
-      "p.m2": "56%",
-      "p.m2l": "newcomers copy the link in 2 weeks — same rate at 2.5× inflow",
-      "p.m3": "−22%",
-      "p.m3l": "“what next?” / “why $0” tickets (target −30%)",
+      coverHint: "1 / 2 / 3 — section · ← → slides · F fullscreen",
+      indexEyebrow: "Sections",
+      indexTitle: "Jump between cases in the header",
+      indexHint: "Each section is its own chapter. Arrows move only inside the active chapter.",
+      role: "Role",
+      product: "Product",
+      team: "Team",
+      status: "Status",
+      problem: "Challenge",
+      research: "Research",
+      insight: "Insight",
+      decisions: "Decisions",
+      solution: "Solution",
+      results: "Results",
+      timeline: "Timeline",
+      now: "Now",
+      chose: "Chose",
+      dropped: "Dropped",
+      why: "Why",
+      metrics: "Metrics",
       closeEyebrow: "Thanks",
-      closeTitle: "Happy to go deeper on any case — or open the full portfolio",
+      closeTitle: "Happy to go deeper on any section",
       closePortfolio: "Portfolio →",
+      sectionHub: "Overview",
+      sectionKassa: "01 · Cashier",
+      sectionChallenge: "02 · Challenge",
+      sectionHome: "03 · Partner",
+      titles: {
+        kassa: "Show how to withdraw first. Then ask to deposit",
+        challenge: "A reward for today. A reason to return tomorrow",
+        home: "A first step for newcomers. Numbers for partners",
+      },
     },
   };
 
-  const slides = [...document.querySelectorAll(".slide")];
+  const RESULT_HINTS = /стал|стали|результат|цели|поощряет|доля|FTD|конверс|сейчас|discovery|дискавери|год от|месяц/i;
+  const RESEARCH_HINTS = /пугал|направлен|кешбек не может|одна страница|две ставки|жертвовало/i;
+
+  const deckEl = document.getElementById("deck");
   const progressBar = document.getElementById("progressBar");
   const slideCount = document.getElementById("slideCount");
+  const sectionPill = document.getElementById("sectionPill");
   const langSwitch = document.querySelector(".lang-switch");
   const jumpButtons = [...document.querySelectorAll("[data-jump]")];
-  let index = 0;
-  let lang = localStorage.getItem("portfolio-lang") === "en" ? "en" : "ru";
 
-  function applyI18n() {
-    const dict = I18N[lang];
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key] != null) el.textContent = dict[key];
+  let lang = localStorage.getItem("portfolio-lang") === "en" ? "en" : "ru";
+  let content = null;
+  let slides = [];
+  let index = 0;
+
+  function t(key) {
+    return UI[lang][key];
+  }
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderBig(text) {
+    const m = String(text).match(/^(\d[\d.,]*\s*%?|3 из 4|4 из 5)\s*(.*)$/);
+    if (!m) return `<p class="big">${esc(text)}</p>`;
+    return `<p class="big"><span class="num">${esc(m[1])}</span> ${esc(m[2])}</p>`;
+  }
+
+  function figureHTML(fig, wide = false) {
+    if (!fig) return "";
+    return `<figure class="slide-visual${wide ? " slide-visual--wide" : ""}">
+      <img src="${esc(fig.src)}" alt="${esc(fig.alt || "")}" />
+      ${fig.cap ? `<figcaption>${esc(fig.cap)}</figcaption>` : ""}
+    </figure>`;
+  }
+
+  function figuresPair(figs) {
+    if (!figs?.length) return "";
+    if (figs.length === 1) return figureHTML(figs[0], true);
+    return `<div class="visual-pair">${figs
+      .slice(0, 2)
+      .map((f) => figureHTML(f))
+      .join("")}</div>`;
+  }
+
+  function metaGrid(meta) {
+    if (!meta?.length) return "";
+    return `<div class="meta-grid">${meta
+      .map(
+        (m) => `<div><span>${esc(m.k)}</span><strong>${esc(m.v)}</strong></div>`
+      )
+      .join("")}</div>`;
+  }
+
+  function cardsHTML(cards) {
+    if (!cards?.length) return "";
+    return `<div class="stat-grid">${cards
+      .map(
+        (c) => `<article><span class="k">${esc(c.k)}</span><b>${esc(c.v)}</b><span class="c">${esc(c.c)}</span></article>`
+      )
+      .join("")}</div>`;
+  }
+
+  function beatPhase(title) {
+    if (/ставк/i.test(title)) return "insight";
+    if (/жертвовал/i.test(title)) return "decisions";
+    if (RESULT_HINTS.test(title) && !/пугал|направлен|страница обслуживала/i.test(title)) return "results";
+    if (RESEARCH_HINTS.test(title)) return "research";
+    return "solution";
+  }
+
+  function phaseLabel(phase) {
+    return t(phase);
+  }
+
+  function buildSlides(data) {
+    const out = [];
+
+    out.push({
+      section: "hub",
+      html: `<div class="slide__inner slide__inner--cover">
+        <p class="eyebrow">${esc(t("coverEyebrow"))}</p>
+        <h1>${esc(t("coverTitle"))}</h1>
+        <p class="lead">${esc(t("coverLead"))}</p>
+        <div class="cover-meta">
+          <span>${esc(t("coverRole"))}</span>
+          <span class="hint">${esc(t("coverHint"))}</span>
+        </div>
+      </div>`,
+    });
+
+    out.push({
+      section: "hub",
+      html: `<div class="slide__inner">
+        <p class="eyebrow">${esc(t("indexEyebrow"))}</p>
+        <h2>${esc(t("indexTitle"))}</h2>
+        <p class="muted">${esc(t("indexHint"))}</p>
+        <div class="index-list">
+          ${data.index
+            .map((row) => {
+              const enTitle = UI.en.titles[row.id];
+              const titleLine = lang === "en" && enTitle ? enTitle : row.t;
+              return `<button type="button" class="index-card" data-go="${esc(row.id)}">
+                <div class="n mono">${esc(row.n)}</div>
+                <div class="t">${esc(titleLine)}</div>
+                <div class="s">${esc(row.s)}</div>
+              </button>`;
+            })
+            .join("")}
+        </div>
+      </div>`,
+    });
+
+    for (const sid of ["kassa", "challenge", "home"]) {
+      const c = data.cases[sid];
+      const title = lang === "en" ? UI.en.titles[sid] : c.title;
+
+      out.push({
+        section: sid,
+        html: `<div class="slide__inner${c.hero_imgs?.[0] ? " slide__inner--split" : ""}">
+          <div>
+            <p class="eyebrow case-tag">${esc(c.label)}</p>
+            <h1>${esc(title)}</h1>
+            <p class="lead">${esc(c.lead)}</p>
+            ${metaGrid(c.meta)}
+          </div>
+          ${c.hero_imgs?.[0] ? figureHTML(c.hero_imgs[0]) : ""}
+        </div>`,
+      });
+
+      if (c.cards?.length) {
+        out.push({
+          section: sid,
+          html: `<div class="slide__inner">
+            <p class="eyebrow">${esc(t("metrics"))}</p>
+            <h2>${esc(title)}</h2>
+            ${cardsHTML(c.cards)}
+          </div>`,
+        });
+      }
+
+      const p = c.problem;
+      out.push({
+        section: sid,
+        html: `<div class="slide__inner${p.figs?.[0] ? " slide__inner--split" : ""}">
+          <div>
+            <p class="eyebrow">${esc(t("problem"))}</p>
+            <h2>${esc(p.title)}</h2>
+            ${p.big ? renderBig(p.big) : ""}
+            <div class="kv-stack">${(p.kvs || [])
+              .map((kv) => `<div class="kv"><div class="lbl">${esc(kv.lbl)}</div><p>${esc(kv.p)}</p></div>`)
+              .join("")}</div>
+            ${p.quote ? `<p class="quote">${esc(p.quote)}</p>` : ""}
+          </div>
+          ${p.figs?.[0] ? figureHTML(p.figs[0]) : ""}
+        </div>`,
+      });
+
+      for (const beat of c.beats) {
+        const phase = beatPhase(beat.title);
+        const bodyParas = (beat.paras || [])
+          .filter((x) => x && !x.startsWith("Источник:"))
+          .map((x) => `<p>${esc(x)}</p>`)
+          .join("");
+        const tiles = beat.tiles?.length
+          ? `<div class="tile-grid">${beat.tiles
+              .map((tile) => `<article><h4>${esc(tile.h)}</h4><p>${esc(tile.p)}</p></article>`)
+              .join("")}</div>`
+          : "";
+        const bets = beat.bets?.length
+          ? `<div class="bet-grid">${beat.bets
+              .map((b) => {
+                const kn = String(b.kn || "");
+                const knMatch = kn.match(/^(Поймём, если|We'll know if)\s*(.*)$/i);
+                const knLabel = knMatch ? knMatch[1] : "";
+                const knBody = knMatch ? knMatch[2] : kn;
+                return `<article><div class="lbl">${esc(b.lbl)}</div><div class="st">${esc(b.st)}</div><div class="kn">${knLabel ? `<b>${esc(knLabel)}</b> ` : ""}${esc(knBody)}</div></article>`;
+              })
+              .join("")}</div>`
+          : "";
+        const trade = beat.trade?.length
+          ? `<table class="trade"><thead><tr><th>${esc(t("chose"))}</th><th>${esc(t("dropped"))}</th><th>${esc(t("why"))}</th></tr></thead><tbody>${beat.trade
+              .map((r) => `<tr><td>${esc(r.a)}</td><td>${esc(r.b)}</td><td>${esc(r.c)}</td></tr>`)
+              .join("")}</tbody></table>`
+          : "";
+        const cards = cardsHTML(beat.cards);
+        const timeline = beat.timeline?.length
+          ? `<table class="tl"><tbody>${beat.timeline
+              .map((r) => `<tr><td>${esc(r.when)}</td><td>${esc(r.what)}</td></tr>`)
+              .join("")}</tbody></table>`
+          : "";
+        const now = beat.now
+          ? `<div class="now-box"><span class="lbl">${esc(t("now"))}</span>${esc(beat.now)}</div>`
+          : "";
+        const hasVisual = beat.figs?.length;
+        const split = hasVisual && !beat.trade?.length && !beat.timeline?.length && (beat.tiles?.length || beat.bets?.length || bodyParas);
+
+        out.push({
+          section: sid,
+          html: `<div class="slide__inner${split ? " slide__inner--split" : ""}">
+            <div>
+              <p class="eyebrow">${esc(phaseLabel(phase))}</p>
+              <h2>${esc(beat.title)}</h2>
+              ${bodyParas}
+              ${tiles}
+              ${bets}
+              ${trade}
+              ${cards}
+              ${timeline}
+              ${now}
+              ${!split && hasVisual ? figuresPair(beat.figs) : ""}
+            </div>
+            ${split ? figuresPair(beat.figs) : ""}
+          </div>`,
+        });
+      }
+    }
+
+    out.push({
+      section: "hub",
+      html: `<div class="slide__inner slide__inner--cover">
+        <p class="eyebrow">${esc(t("closeEyebrow"))}</p>
+        <h1>${esc(t("closeTitle"))}</h1>
+        <div class="cta-row">
+          <a class="cta is-primary" href="https://t.me/saymonsayzzz" target="_blank" rel="noopener">Telegram · @saymonsayzzz</a>
+          <a class="cta" href="mailto:sem.shev2002@gmail.com">sem.shev2002@gmail.com</a>
+          <a class="cta" href="../index.html">${esc(t("closePortfolio"))}</a>
+        </div>
+      </div>`,
+    });
+
+    return out;
+  }
+
+  function sectionName(section) {
+    if (section === "hub") return t("sectionHub");
+    if (section === "kassa") return t("sectionKassa");
+    if (section === "challenge") return t("sectionChallenge");
+    if (section === "home") return t("sectionHome");
+    return section;
+  }
+
+  function renderAll() {
+    slides = buildSlides(content);
+    deckEl.innerHTML = slides
+      .map((s, i) => `<section class="slide${i === index ? " is-active" : ""}" data-section="${esc(s.section)}">${s.html}</section>`)
+      .join("");
+    deckEl.querySelectorAll("[data-go]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        jumpToSection(btn.getAttribute("data-go"));
+      });
+    });
+    updateChrome();
+  }
+
+  function updateChrome() {
+    const total = slides.length || 1;
+    const pct = total <= 1 ? 100 : (index / (total - 1)) * 100;
+    progressBar.style.width = `${pct}%`;
+    slideCount.textContent = `${index + 1} / ${total}`;
+    const section = slides[index]?.section || "hub";
+    sectionPill.textContent = sectionName(section);
+    jumpButtons.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.jump === section);
     });
     langSwitch.dataset.lang = lang;
     langSwitch.querySelectorAll("[data-lang]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.lang === lang);
     });
-  }
-
-  function sectionForIndex(i) {
-    return slides[i]?.dataset.section || "cover";
-  }
-
-  function updateJump() {
-    const section = sectionForIndex(index);
-    jumpButtons.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.jump === section);
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (UI[lang][key] != null) el.textContent = UI[lang][key];
     });
+    document.documentElement.lang = lang;
   }
 
   function show(i) {
     index = Math.max(0, Math.min(slides.length - 1, i));
-    slides.forEach((slide, n) => slide.classList.toggle("is-active", n === index));
-    const pct = slides.length <= 1 ? 100 : (index / (slides.length - 1)) * 100;
-    progressBar.style.width = `${pct}%`;
-    slideCount.textContent = `${index + 1} / ${slides.length}`;
-    updateJump();
+    deckEl.querySelectorAll(".slide").forEach((slide, n) => {
+      slide.classList.toggle("is-active", n === index);
+    });
+    updateChrome();
   }
 
   function next() {
     show(index + 1);
   }
-
   function prev() {
     show(index - 1);
   }
 
+  function jumpToSection(section) {
+    const i = slides.findIndex((s) => s.section === section);
+    if (i >= 0) show(i);
+  }
+
+  function applyLang(nextLang) {
+    const section = slides[index]?.section || "hub";
+    const localIdx = slides.slice(0, index + 1).filter((s) => s.section === section).length - 1;
+    lang = nextLang;
+    localStorage.setItem("portfolio-lang", lang);
+    renderAll();
+    const start = slides.findIndex((s) => s.section === section);
+    const sameSection = slides.map((s, i) => ({ s, i })).filter(({ s }) => s.section === section);
+    const target = sameSection[Math.min(localIdx, sameSection.length - 1)]?.i ?? start;
+    show(target >= 0 ? target : 0);
+  }
+
   document.getElementById("nextBtn").addEventListener("click", next);
   document.getElementById("prevBtn").addEventListener("click", prev);
+
+  jumpButtons.forEach((btn) => {
+    btn.addEventListener("click", () => jumpToSection(btn.dataset.jump));
+  });
+
+  langSwitch.querySelectorAll("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
@@ -301,32 +426,37 @@
       prev();
     } else if (e.key === "Home") {
       e.preventDefault();
-      show(0);
-    } else if (e.key === "End") {
-      e.preventDefault();
-      show(slides.length - 1);
+      jumpToSection("hub");
+    } else if (e.key === "1") {
+      jumpToSection("kassa");
+    } else if (e.key === "2") {
+      jumpToSection("challenge");
+    } else if (e.key === "3") {
+      jumpToSection("home");
+    } else if (e.key === "0") {
+      jumpToSection("hub");
     } else if (e.key === "f" || e.key === "F") {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
     }
   });
 
-  document.getElementById("deck").addEventListener("click", (e) => {
+  deckEl.addEventListener("click", (e) => {
     if (e.target.closest("a, button")) return;
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = deckEl.getBoundingClientRect();
     if (e.clientX - rect.left > rect.width * 0.55) next();
     else prev();
   });
 
   let touchX = null;
-  document.getElementById("deck").addEventListener(
+  deckEl.addEventListener(
     "touchstart",
     (e) => {
       touchX = e.changedTouches[0].clientX;
     },
     { passive: true }
   );
-  document.getElementById("deck").addEventListener(
+  deckEl.addEventListener(
     "touchend",
     (e) => {
       if (touchX == null) return;
@@ -337,23 +467,15 @@
     { passive: true }
   );
 
-  jumpButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.jump;
-      const i = slides.findIndex((s) => s.dataset.section === target);
-      if (i >= 0) show(i);
+  fetch("content.json")
+    .then((r) => r.json())
+    .then((data) => {
+      content = data;
+      renderAll();
+      show(0);
+      deckEl.focus();
+    })
+    .catch((err) => {
+      deckEl.innerHTML = `<section class="slide is-active"><div class="slide__inner"><h1>Failed to load content.json</h1><p>${esc(err.message)}</p></div></section>`;
     });
-  });
-
-  langSwitch.querySelectorAll("[data-lang]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      lang = btn.dataset.lang;
-      localStorage.setItem("portfolio-lang", lang);
-      applyI18n();
-    });
-  });
-
-  applyI18n();
-  show(0);
-  document.getElementById("deck").focus();
 })();
