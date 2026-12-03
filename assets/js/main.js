@@ -67,30 +67,113 @@
     if (title) document.title = `${title} · ${t("brand")}`;
   }
 
+  const LAYOUT_LOCK_SELECTORS = [
+    ".hero",
+    ".hero-lead",
+    ".case-card",
+    ".case-card__body",
+    ".case-title-block",
+    ".case-section",
+    ".case-pager",
+    ".footer__inner",
+  ];
+
   function markFadeTargets() {
-    document.querySelectorAll("main, .footer__inner, .footer__bar, .brand, .year-tag").forEach((el) => {
-      el.classList.add("lang-fade-target");
+    document
+      .querySelectorAll("main, .footer__inner, .footer__bar, .brand, .year-tag, .hero-lead, .case-card__body, .case-title-block")
+      .forEach((el) => el.classList.add("lang-fade-target"));
+  }
+
+  function lockLayoutHeights() {
+    return [...document.querySelectorAll(LAYOUT_LOCK_SELECTORS.join(","))].map((el) => {
+      const from = el.getBoundingClientRect().height;
+      el.style.boxSizing = "border-box";
+      el.style.height = `${from}px`;
+      el.style.overflow = "hidden";
+      return { el, from };
     });
   }
 
-  let langTimer = 0;
-  function setLang(next) {
-    if (!next || next === lang) {
+  function releaseLayoutHeights(locks) {
+    locks.forEach(({ el, from }) => {
+      el.style.height = "auto";
+      const to = el.getBoundingClientRect().height;
+      el.style.height = `${from}px`;
+      void el.offsetHeight;
+      el.style.height = `${to}px`;
+    });
+
+    window.setTimeout(() => {
+      locks.forEach(({ el }) => {
+        el.style.height = "";
+        el.style.overflow = "";
+        el.style.boxSizing = "";
+      });
+    }, 520);
+  }
+
+  function applyLocale() {
+    applyCommon();
+    applyCasePage();
+  }
+
+  let langBusy = false;
+  async function setLang(next) {
+    if (!next || next === lang || langBusy) {
       syncLangSwitch();
       return;
     }
-    clearTimeout(langTimer);
-    document.documentElement.classList.add("lang-switching");
+
+    langBusy = true;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      lang = next;
+      localStorage.setItem(STORAGE_KEY, lang);
+      applyLocale();
+      langBusy = false;
+      return;
+    }
+
+    if (typeof document.startViewTransition === "function") {
+      document.documentElement.classList.add("lang-vt");
+      // Move the toggle thumb immediately; keep page copy for the transition snapshot.
+      const previous = lang;
+      lang = next;
+      localStorage.setItem(STORAGE_KEY, lang);
+      syncLangSwitch();
+      lang = previous;
+      try {
+        const transition = document.startViewTransition(() => {
+          lang = next;
+          applyLocale();
+        });
+        await transition.finished;
+      } catch {
+        lang = next;
+        localStorage.setItem(STORAGE_KEY, lang);
+        applyLocale();
+      }
+      document.documentElement.classList.remove("lang-vt");
+      langBusy = false;
+      return;
+    }
+
     lang = next;
     localStorage.setItem(STORAGE_KEY, lang);
     syncLangSwitch();
-    langTimer = window.setTimeout(() => {
-      applyCommon();
-      applyCasePage();
+
+    const locks = lockLayoutHeights();
+    document.documentElement.classList.add("lang-switching");
+    await new Promise((resolve) => window.setTimeout(resolve, 220));
+    applyLocale();
+    requestAnimationFrame(() => {
+      releaseLayoutHeights(locks);
       requestAnimationFrame(() => {
         document.documentElement.classList.remove("lang-switching");
+        langBusy = false;
       });
-    }, 140);
+    });
   }
 
   function setupLangSwitch() {

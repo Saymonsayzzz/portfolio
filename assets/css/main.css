@@ -120,7 +120,7 @@ button {
   background: var(--ink);
   box-shadow: 0 6px 16px rgba(20, 20, 18, 0.16);
   transform: translateX(0);
-  transition: transform 0.38s var(--ease), width 0.38s var(--ease);
+  transition: transform 0.48s var(--ease), width 0.48s var(--ease);
   pointer-events: none;
   z-index: 0;
 }
@@ -145,12 +145,51 @@ button {
 }
 
 .lang-fade-target {
-  transition: opacity 0.22s var(--ease), filter 0.22s var(--ease);
+  transition:
+    opacity 0.34s var(--ease),
+    filter 0.34s var(--ease),
+    height 0.48s var(--ease);
+  will-change: opacity, height;
 }
 
 html.lang-switching .lang-fade-target {
-  opacity: 0.28;
-  filter: blur(0.4px);
+  opacity: 0.18;
+  filter: blur(0.55px);
+}
+
+.lang-switch,
+.lang-switch * {
+  view-transition-name: none;
+}
+
+@supports (view-transition-name: none) {
+  html.lang-vt::view-transition-old(root),
+  html.lang-vt::view-transition-new(root) {
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.lang-vt::view-transition-old(root) {
+    animation-name: lang-vt-out;
+  }
+
+  html.lang-vt::view-transition-new(root) {
+    animation-name: lang-vt-in;
+  }
+}
+
+@keyframes lang-vt-out {
+  to {
+    opacity: 0;
+    filter: blur(1px);
+  }
+}
+
+@keyframes lang-vt-in {
+  from {
+    opacity: 0;
+    filter: blur(1px);
+  }
 }
 
 .year-tag {
