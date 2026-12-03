@@ -29,7 +29,7 @@ window.PORTFOLIO_I18N = {
     kassaMetric2: "25,0%",
     kassaMetric2Label: "1-й депозит · бренд 1",
     // Challenge card
-    challengeTitle: "Дуолинго с реальными деньгами",
+    challengeTitle: "Дуолинго с деньгами",
     challengeImpact:
       "Ежедневный челлендж с кешбеком: семидневная серия, награду нужно забирать самому. Цель — поднять 7-дневную торговлю с 9,8% до 13%.",
     challengeRole: "Product Designer",
@@ -79,7 +79,7 @@ window.PORTFOLIO_I18N = {
     kassaMetric1Label: "1st deposit · brand 2",
     kassaMetric2: "25.0%",
     kassaMetric2Label: "1st deposit · brand 1",
-    challengeTitle: "Duolingo with real money",
+    challengeTitle: "Duolingo with money",
     challengeImpact:
       "Daily cashback challenge as a seven-day streak you claim yourself. Target: lift 7-day consecutive trading from 9.8% to 13%.",
     challengeRole: "Product Designer",
@@ -189,7 +189,7 @@ window.CASE_I18N = {
   },
   challenge: {
     ru: {
-      title: "Дуолинго с реальными деньгами",
+      title: "Дуолинго с деньгами",
       lead:
         "Ежедневный челлендж с кешбеком на трейдинговой платформе. Кешбек за неудачные сделки уже был, но трейдер не видел, сколько положено и когда забрать. Я превратил это в семидневную серию: награда за каждый день, забрать её нужно самому.",
       role: "Product Designer",
@@ -230,7 +230,7 @@ window.CASE_I18N = {
       m3l: "торговых дней в месяц на трейдера",
     },
     en: {
-      title: "Duolingo with real money",
+      title: "Duolingo with money",
       lead:
         "A daily cashback challenge on a trading platform. Cashback for losing trades already existed, but traders couldn’t see how much they had or when to claim it. I turned it into a seven-day streak: a reward each day that you claim yourself.",
       role: "Product Designer",
