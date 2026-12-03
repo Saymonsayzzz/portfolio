@@ -5,10 +5,6 @@ window.PORTFOLIO_I18N = {
     hello: "Привет, я Семён!",
     lead:
       "Продуктовый дизайнер с опытом 5+ лет во финтехе, платёжных сценариях и сложных веб-интерфейсах.",
-    domainFintech: "Fintech",
-    domainPayments: "Payments",
-    domainPartners: "Partner platforms",
-    domainDesignSystems: "Design systems",
     ctaMail: "Почта",
     ctaCv: "CV",
     ctaCvDetail: "PDF · скачать",
@@ -61,10 +57,6 @@ window.PORTFOLIO_I18N = {
     hello: "Hey, it’s Semyon!",
     lead:
       "I’m a Product Designer with 5+ years of experience in fintech, payment flows, and complex web interfaces.",
-    domainFintech: "Fintech",
-    domainPayments: "Payments",
-    domainPartners: "Partner platforms",
-    domainDesignSystems: "Design systems",
     ctaMail: "Mail",
     ctaCv: "CV",
     ctaCvDetail: "PDF · download",
