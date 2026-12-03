@@ -24,10 +24,22 @@ jobs:
       - uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Prepare site bundle
+        run: |
+          mkdir -p _site
+          shopt -s dotglob nullglob
+          for item in *; do
+            case "$item" in
+              .git|.github|_site) ;;
+              *) cp -a "$item" _site/ ;;
+            esac
+          done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
