@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interview decks · Semyon Shevchenko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;560;600;650;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="deck.css" />
+  </head>
+  <body>
+    <div class="deck-chrome">
+      <div class="deck-brand">
+        <span data-i18n="brand">Семён Шевченко</span>
+        <span class="deck-brand__sep">·</span>
+        <span data-i18n="deckLabel">Interview decks ’26</span>
+      </div>
+      <div class="deck-tools">
+        <nav class="case-jump" aria-label="Cases">
+          <button type="button" data-jump="cover" class="is-active" data-i18n="jumpCover">Старт</button>
+          <button type="button" data-jump="kassa" data-i18n="jumpKassa">Касса</button>
+          <button type="button" data-jump="challenge" data-i18n="jumpChallenge">Challenge</button>
+          <button type="button" data-jump="partner" data-i18n="jumpPartner">Partner</button>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <span class="lang-switch__thumb" aria-hidden="true"></span>
+          <button type="button" data-lang="ru" class="is-active">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck" id="deck" tabindex="0" aria-live="polite">
+      <!-- COVER -->
+      <section class="slide is-active" data-section="cover">
+        <div class="slide__inner slide__inner--cover">
+          <p class="eyebrow" data-i18n="coverEyebrow">Product design · interview</p>
+          <h1 data-i18n="coverTitle">Три кейса. Одна линия мысли: где пользователь застревает — и что с этим сделать</h1>
+          <p class="lead" data-i18n="coverLead">
+            Касса · Daily challenge · Partner Home. Problem → insight → solution → metrics.
+          </p>
+          <div class="cover-meta">
+            <span data-i18n="coverRole">Product Designer · 5+ лет · fintech / payments / complex web</span>
+            <span data-i18n="coverHint">← → или клик · F для fullscreen</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="cover">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="agendaEyebrow">План</p>
+          <h2 data-i18n="agendaTitle">Порядок на 15–20 минут</h2>
+          <ol class="agenda">
+            <li>
+              <strong data-i18n="agenda1t">Касса</strong>
+              <span data-i18n="agenda1d">Trust до депозита · live · +конверсия FTD</span>
+            </li>
+            <li>
+              <strong data-i18n="agenda2t">Daily challenge</strong>
+              <span data-i18n="agenda2d">Streak + claim · в разработке · цели retention</span>
+            </li>
+            <li>
+              <strong data-i18n="agenda3t">Partner Home</strong>
+              <span data-i18n="agenda3d">Сегментация новичок / активный · +25% FTD</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- KASSA -->
+      <section class="slide" data-section="kassa">
+        <div class="slide__inner slide__inner--split">
+          <div>
+            <p class="eyebrow case-tag">01 · Kassa</p>
+            <h1 data-i18n="k.title">Сначала показать, как вывести. Потом просить внести</h1>
+            <p class="lead" data-i18n="k.lead">
+              Редизайн кассы: вывод и история с первого экрана, депозит через метод → сумма.
+            </p>
+            <div class="meta-row">
+              <div>
+                <span data-i18n="labelRole">Роль</span>
+                <strong data-i18n="k.role">Product Designer · end to end</strong>
+              </div>
+              <div>
+                <span data-i18n="labelTimeline">Срок</span>
+                <strong data-i18n="k.timeline">Live с июня 2026 · 2 бренда</strong>
+              </div>
+            </div>
+          </div>
+          <figure class="slide-visual">
+            <img src="media/imported-kassa-03.jpg" alt="Cashier deposit methods" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" data-section="kassa">
+        <div class="slide__inner slide__inner--split">
+          <div>
+            <p class="eyebrow" data-i18n="k.challengeEyebrow">Проблема</p>
+            <h2 data-i18n="k.challengeTitle">3 из 4 новичков не вносили первый депозит в месяц регистрации</h2>
+            <p data-i18n="k.challengeBody">
+              Старая модалка показывала только пополнение. 58% открывших кассу уходили до формы.
+            </p>
+            <p class="quote" data-i18n="k.quote">
+              «Я вижу, куда положить деньги, но не вижу, как их забрать. Так выглядят скамы»
+            </p>
+          </div>
+          <figure class="slide-visual">
+            <img src="media/imported-kassa-08.jpg" alt="Legacy cashier" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" data-section="kassa">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="k.insightEyebrow">Инсайт</p>
+          <h2 data-i18n="k.insightTitle">Доверие нужно показать раньше, чем просить деньги</h2>
+          <p class="lead" data-i18n="k.insightBody">
+            Если вывод и история видны сразу — FTD растёт на том же трафике. Метод до суммы снижает срыв на оплате.
+          </p>
+          <div class="pill-row">
+            <span data-i18n="k.researchNote">Аналитика drop-off + 12 интервью · 3 гео</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="kassa">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="k.solutionEyebrow">Решение</p>
+          <h2 data-i18n="k.solutionTitle">Три вкладки с первого экрана и порядок «метод → сумма»</h2>
+          <div class="solution-grid">
+            <article>
+              <strong data-i18n="k.s1Title">01 · Вывод и история рядом</strong>
+              <p data-i18n="k.s1Body">Deposit / Withdrawals / History видны сразу.</p>
+            </article>
+            <article>
+              <strong data-i18n="k.s2Title">02 · Сначала способ, потом сумма</strong>
+              <p data-i18n="k.s2Body">Без тупика в недоступных лимитах.</p>
+            </article>
+            <article>
+              <strong data-i18n="k.s3Title">03 · Бонусы без шума</strong>
+              <p data-i18n="k.s3Body">Акции в сценарии, доверие не перекрывают.</p>
+            </article>
+          </div>
+          <div class="visual-pair">
+            <figure class="slide-visual">
+              <img src="media/imported-kassa-01.jpg" alt="Three tabs" />
+            </figure>
+            <figure class="slide-visual">
+              <img src="media/imported-kassa-04.jpg" alt="Amount step" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="kassa">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="k.resultsEyebrow">Результаты</p>
+          <h2 data-i18n="k.resultsTitle">Конверсия в первый депозит на двух брендах</h2>
+          <div class="stat-grid">
+            <article>
+              <b data-i18n="k.m1">26,4%</b>
+              <span data-i18n="k.m1l">1-й депозит · бренд 2 (было 25,2%)</span>
+            </article>
+            <article>
+              <b data-i18n="k.m2">25,0%</b>
+              <span data-i18n="k.m2l">1-й депозит · бренд 1 (было 15,5%)</span>
+            </article>
+            <article>
+              <b data-i18n="k.m3">≈135</b>
+              <span data-i18n="k.m3l">экранов · desktop + mobile web</span>
+            </article>
+          </div>
+          <figure class="slide-visual slide-visual--wide">
+            <img src="media/imported-kassa-16.jpg" alt="Cashier overview" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- CHALLENGE -->
+      <section class="slide" data-section="challenge">
+        <div class="slide__inner slide__inner--split">
+          <div>
+            <p class="eyebrow case-tag">02 · Daily challenge</p>
+            <h1 data-i18n="c.title">Награда за сегодня. Повод вернуться завтра</h1>
+            <p class="lead" data-i18n="c.lead">
+              Кешбек → семидневная серия: награда каждый день, claim руками.
+            </p>
+            <div class="meta-row">
+              <div>
+                <span data-i18n="labelRole">Роль</span>
+                <strong data-i18n="c.role">Product Designer</strong>
+              </div>
+              <div>
+                <span data-i18n="labelTimeline">Срок</span>
+                <strong data-i18n="c.timeline">В разработке · 2025–2026</strong>
+              </div>
+            </div>
+          </div>
+          <figure class="slide-visual">
+            <img src="media/imported-challenge-01.png" alt="Daily challenge card" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" data-section="challenge">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="c.challengeEyebrow">Проблема</p>
+          <h2 data-i18n="c.challengeTitle">Только 9,8% трейдеров торговали 7 дней подряд</h2>
+          <p class="lead" data-i18n="c.challengeBody">
+            В среднем 4,5 торговых дня в месяц. Кешбек приходил без связи с действием — привычки не было.
+          </p>
+          <p class="quote" data-i18n="c.quote">
+            Как превратить кешбек, который трейдер и так получает, в повод открыть платформу завтра?
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-section="challenge">
+        <div class="slide__inner slide__inner--split">
+          <div>
+            <p class="eyebrow" data-i18n="c.insightEyebrow">Инсайт</p>
+            <h2 data-i18n="c.insightTitle">Серия и внутренняя валюта важнее пассивного кешбека</h2>
+            <p data-i18n="c.insightBody">
+              Ядро — streak и монеты. Кешбек — дополнение. Награду нужно забирать самому.
+            </p>
+            <p class="muted" data-i18n="c.researchBody">
+              Discovery: строгий / игровой / минимальный. Кешбек не может быть главной наградой — не растёт день ото дня.
+            </p>
+          </div>
+          <figure class="slide-visual">
+            <img src="media/imported-challenge-04.png" alt="Exploration directions" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" data-section="challenge">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="c.solutionEyebrow">Решение</p>
+          <h2 data-i18n="c.solutionTitle">Семидневная серия с обязательным claim</h2>
+          <div class="solution-grid">
+            <article>
+              <strong data-i18n="c.s1Title">01 · Карточка дня</strong>
+              <p data-i18n="c.s1Body">Процент, серия, таймер и прогресс за секунду.</p>
+            </article>
+            <article>
+              <strong data-i18n="c.s2Title">02 · Claim руками</strong>
+              <p data-i18n="c.s2Body">Серия связана с действием, не с пушем.</p>
+            </article>
+            <article>
+              <strong data-i18n="c.s3Title">03 · Состояния статусов</strong>
+              <p data-i18n="c.s3Body">С кешбеком и без — без пустых обещаний.</p>
+            </article>
+          </div>
+          <figure class="slide-visual slide-visual--wide">
+            <img src="media/imported-challenge-09.png" alt="Claim and streak states" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" data-section="challenge">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="c.resultsEyebrow">Цели</p>
+          <h2 data-i18n="c.resultsTitle">Сдвиги, которые должна дать механика</h2>
+          <p class="muted tight" data-i18n="c.resultsNote">Не live — база октября 2025 и целевые метрики.</p>
+          <div class="stat-grid">
+            <article>
+              <b data-i18n="c.m1">9,8%→13%</b>
+              <span data-i18n="c.m1l">торгуют 7 дней подряд</span>
+            </article>
+            <article>
+              <b data-i18n="c.m2">54,3%→60%</b>
+              <span data-i18n="c.m2l">торгуют хотя бы 2 дня подряд</span>
+            </article>
+            <article>
+              <b data-i18n="c.m3">4,5→5,5</b>
+              <span data-i18n="c.m3l">торговых дней в месяц</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTNER -->
+      <section class="slide" data-section="partner">
+        <div class="slide__inner slide__inner--split">
+          <div>
+            <p class="eyebrow case-tag">03 · Partner Home</p>
+            <h1 data-i18n="p.title">Новичку — первый шаг. Партнёру — его цифры</h1>
+            <p class="lead" data-i18n="p.lead">
+              Home кабинета: сегментация по FTD — шаги и калькулятор vs ключевые метрики.
+            </p>
+            <div class="meta-row">
+              <div>
+                <span data-i18n="labelRole">Роль</span>
+                <strong data-i18n="p.role">Product Designer</strong>
+              </div>
+              <div>
+                <span data-i18n="labelTimeline">Срок</span>
+                <strong data-i18n="p.timeline">Live с апреля 2026</strong>
+              </div>
+            </div>
+          </div>
+          <figure class="slide-visual">
+            <img src="media/imported-home-01.png" alt="Partner home redesign" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" data-section="partner">
+        <div class="slide__inner slide__inner--split">
+          <div>
+            <p class="eyebrow" data-i18n="p.challengeEyebrow">Проблема</p>
+            <h2 data-i18n="p.challengeTitle">4 из 5 новых партнёров за 60 дней не приводили ни одного депозитора</h2>
+            <p data-i18n="p.challengeBody">
+              Первый экран — баннер и четыре одинаковых оффера. Статистика ниже. Новичок писал менеджеру.
+            </p>
+            <p class="quote" data-i18n="p.quote">
+              Как дать новичку первый шаг и реалистичный доход, а активному — цифры — на одной странице?
+            </p>
+          </div>
+          <figure class="slide-visual">
+            <img src="media/imported-home-02.png" alt="Previous partner home" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide" data-section="partner">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="p.insightEyebrow">Инсайт</p>
+          <h2 data-i18n="p.insightTitle">Новичку — «что делать». Опытному — «как идут дела»</h2>
+          <p class="lead" data-i18n="p.insightBody">
+            Каталог офферов не отвечает ни на один вопрос в момент входа. Страница должна перестраиваться по сегменту.
+          </p>
+          <div class="pill-row">
+            <span data-i18n="p.researchNote">Каждое 4-е обращение новичка · 8 интервью со стримерами</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="partner">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="p.solutionEyebrow">Решение</p>
+          <h2 data-i18n="p.solutionTitle">Сегментация Home по FTD и понятный путь новичка</h2>
+          <div class="solution-grid">
+            <article>
+              <strong data-i18n="p.s1Title">01 · Шаги для новичков</strong>
+              <p data-i18n="p.s1Body">FTD &lt; 5: сверху действия и калькулятор дохода.</p>
+            </article>
+            <article>
+              <strong data-i18n="p.s2Title">02 · Метрики для активных</strong>
+              <p data-i18n="p.s2Body">Свои цифры сразу, без каталожного шума.</p>
+            </article>
+            <article>
+              <strong data-i18n="p.s3Title">03 · Меньше тикетов</strong>
+              <p data-i18n="p.s3Body">Ожидания и следующий шаг на Home.</p>
+            </article>
+          </div>
+          <div class="visual-pair">
+            <figure class="slide-visual">
+              <img src="media/imported-home-05.png" alt="Two layouts" />
+            </figure>
+            <figure class="slide-visual">
+              <img src="media/imported-home-10.png" alt="Metrics and steps" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-section="partner">
+        <div class="slide__inner">
+          <p class="eyebrow" data-i18n="p.resultsEyebrow">Результаты</p>
+          <h2 data-i18n="p.resultsTitle">Больше первых FTD при том же качестве старта</h2>
+          <div class="stat-grid">
+            <article>
+              <b data-i18n="p.m1">109</b>
+              <span data-i18n="p.m1l">партнёров с 1-м FTD / мес (было 87: +25%)</span>
+            </article>
+            <article>
+              <b data-i18n="p.m2">56%</b>
+              <span data-i18n="p.m2l">копируют ссылку за 2 недели · поток ×2,5</span>
+            </article>
+            <article>
+              <b data-i18n="p.m3">−22%</b>
+              <span data-i18n="p.m3l">тикеты «что делать?» / «почему $0»</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOSE -->
+      <section class="slide" data-section="cover">
+        <div class="slide__inner slide__inner--cover">
+          <p class="eyebrow" data-i18n="closeEyebrow">Спасибо</p>
+          <h1 data-i18n="closeTitle">Готов разобрать любой кейс глубже — или открыть портфолио целиком</h1>
+          <div class="cta-row">
+            <a class="cta is-primary" href="https://t.me/saymonsayzzz" target="_blank" rel="noopener">Telegram · @saymonsayzzz</a>
+            <a class="cta" href="mailto:sem.shev2002@gmail.com">sem.shev2002@gmail.com</a>
+            <a class="cta" href="../index.html" data-i18n="closePortfolio">Портфолио →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="deck-footer">
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous">←</button>
+      <div class="progress" aria-hidden="true">
+        <div class="progress__bar" id="progressBar"></div>
+      </div>
+      <span class="slide-count" id="slideCount">1 / 1</span>
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="Next">→</button>
+    </div>
+
+    <script src="deck.js"></script>
+  </body>
+</html>
