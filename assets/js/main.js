@@ -34,7 +34,8 @@
       });
       if (!active) return;
       const pad = parseFloat(getComputedStyle(sw).paddingLeft) || 4;
-      thumb.style.width = `${active.offsetWidth}px`;
+      // Keep thumb width fixed to the equal button slots so the header doesn't jump.
+      thumb.style.width = "42px";
       thumb.style.transform = `translateX(${Math.max(0, active.offsetLeft - pad)}px)`;
     });
   }

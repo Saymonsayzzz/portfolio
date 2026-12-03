@@ -22,7 +22,7 @@ window.PORTFOLIO_I18N = {
     footerTitle: "Спасибо, что заглянули",
     footerLead: "Если хотите обсудить продукт или посмотреть кейсы подробнее — напишите.",
     // Kassa card
-    kassaTitle: "Сначала показать, как вывести. Потом просить внести",
+    kassaTitle: "Касса, деньги 2 бренда",
     kassaImpact:
       "Редизайн кассы трейдинговой платформы: вывод и история с первого экрана, депозит в удобном порядке. Конверсия в первый депозит — 26,4% и 25,0% на двух брендах.",
     kassaRole: "Product Designer",
@@ -33,7 +33,7 @@ window.PORTFOLIO_I18N = {
     kassaMetric2: "25,0%",
     kassaMetric2Label: "1-й депозит · бренд 1",
     // Challenge card
-    challengeTitle: "Награда за сегодня. Повод вернуться завтра",
+    challengeTitle: "Дуолинго с реальными деньгами",
     challengeImpact:
       "Ежедневный челлендж с кешбеком: семидневная серия, награду нужно забирать самому. Цель — поднять 7-дневную торговлю с 9,8% до 13%.",
     challengeRole: "Product Designer",
@@ -44,7 +44,7 @@ window.PORTFOLIO_I18N = {
     challengeMetric2: "4,5→5,5",
     challengeMetric2Label: "торговых дней / мес",
     // Partner card
-    partnerTitle: "Новичку — первый шаг. Партнёру — его цифры",
+    partnerTitle: "Партнерский каминг-аут",
     partnerImpact:
       "Редизайн Home кабинета партнёров: у новичков шаги и калькулятор, у опытных — метрики. +25% партнёров с первым FTD, −22% обращений «что делать».",
     partnerRole: "Product Designer",
@@ -77,7 +77,7 @@ window.PORTFOLIO_I18N = {
     back: "Back",
     footerTitle: "Thanks for stopping by",
     footerLead: "If you’d like to talk about a product or dig into a case — reach out.",
-    kassaTitle: "Show how to withdraw first. Then ask to deposit",
+    kassaTitle: "Cashier, money · 2 brands",
     kassaImpact:
       "Cashier redesign for a trading platform: withdrawal and history on the first screen, deposit in a clearer order. First-deposit conversion hit 26.4% and 25.0% across two brands.",
     kassaRole: "Product Designer",
@@ -87,7 +87,7 @@ window.PORTFOLIO_I18N = {
     kassaMetric1Label: "1st deposit · brand 2",
     kassaMetric2: "25.0%",
     kassaMetric2Label: "1st deposit · brand 1",
-    challengeTitle: "A reward for today. A reason to return tomorrow",
+    challengeTitle: "Duolingo with real money",
     challengeImpact:
       "Daily cashback challenge as a seven-day streak you claim yourself. Target: lift 7-day consecutive trading from 9.8% to 13%.",
     challengeRole: "Product Designer",
@@ -97,7 +97,7 @@ window.PORTFOLIO_I18N = {
     challengeMetric1Label: "trade 7 days in a row",
     challengeMetric2: "4.5→5.5",
     challengeMetric2Label: "trading days / month",
-    partnerTitle: "A first step for newcomers. Numbers for partners",
+    partnerTitle: "Partner coming-out",
     partnerImpact:
       "Partner cabinet Home redesign: newcomers get steps and an earnings calculator; active partners get metrics. +25% partners with a first FTD, −22% “what next?” tickets.",
     partnerRole: "Product Designer",
@@ -113,7 +113,7 @@ window.PORTFOLIO_I18N = {
 window.CASE_I18N = {
   kassa: {
     ru: {
-      title: "Сначала показать, как вывести. Потом просить внести",
+      title: "Касса, деньги 2 бренда",
       lead:
         "Редизайн кассы трейдинговой платформы. Новые пользователи видели, как пополнить счёт, но не видели, как вывести деньги, и уходили с мыслью «это скам». Новая касса показывает вывод и историю с первого экрана и ведёт к депозиту: сначала способ оплаты, потом сумма.",
       role: "Product Designer · end to end",
@@ -154,7 +154,7 @@ window.CASE_I18N = {
       m3l: "экранов в макете · desktop + mobile web",
     },
     en: {
-      title: "Show how to withdraw first. Then ask to deposit",
+      title: "Cashier, money · 2 brands",
       lead:
         "Cashier redesign for a trading platform. New users saw how to top up, but not how to withdraw — and left thinking “this is a scam.” The new cashier surfaces withdrawal and history on the first screen and guides deposit: payment method first, then amount.",
       role: "Product Designer · end to end",
@@ -197,7 +197,7 @@ window.CASE_I18N = {
   },
   challenge: {
     ru: {
-      title: "Награда за сегодня. Повод вернуться завтра",
+      title: "Дуолинго с реальными деньгами",
       lead:
         "Ежедневный челлендж с кешбеком на трейдинговой платформе. Кешбек за неудачные сделки уже был, но трейдер не видел, сколько положено и когда забрать. Я превратил это в семидневную серию: награда за каждый день, забрать её нужно самому.",
       role: "Product Designer",
@@ -238,7 +238,7 @@ window.CASE_I18N = {
       m3l: "торговых дней в месяц на трейдера",
     },
     en: {
-      title: "A reward for today. A reason to return tomorrow",
+      title: "Duolingo with real money",
       lead:
         "A daily cashback challenge on a trading platform. Cashback for losing trades already existed, but traders couldn’t see how much they had or when to claim it. I turned it into a seven-day streak: a reward each day that you claim yourself.",
       role: "Product Designer",
@@ -281,7 +281,7 @@ window.CASE_I18N = {
   },
   partner: {
     ru: {
-      title: "Новичку — первый шаг. Партнёру — его цифры",
+      title: "Партнерский каминг-аут",
       lead:
         "Редизайн главной кабинета партнёров. Раньше это был каталог офферов. Теперь страница собирается под партнёра: у кого меньше 5 FTD — шаги и калькулятор дохода, остальным — ключевые метрики.",
       role: "Product Designer",
@@ -324,7 +324,7 @@ window.CASE_I18N = {
       m3l: "обращения «что делать?» / «почему $0» (цель была −30%)",
     },
     en: {
-      title: "A first step for newcomers. Numbers for partners",
+      title: "Partner coming-out",
       lead:
         "Partner cabinet Home redesign. It used to be an offer catalog. Now the page adapts: partners with fewer than 5 FTDs see steps and an earnings calculator; everyone else sees key metrics.",
       role: "Product Designer",
