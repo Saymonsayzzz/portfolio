@@ -191,7 +191,8 @@ a {
   margin-inline: auto;
   max-height: 100%;
   overflow: auto;
-  padding-right: 4px;
+  padding: 4px 6px 4px 2px;
+  border-radius: var(--radius-lg);
 }
 
 .slide__inner--cover {
@@ -203,6 +204,11 @@ a {
   grid-template-columns: 1.05fr 0.95fr;
   gap: clamp(16px, 2.5vw, 36px);
   align-items: center;
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 2vw, 24px);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
 }
 
 .eyebrow {
@@ -501,6 +507,11 @@ h3 {
   max-height: min(48vh, 480px);
   object-fit: cover;
   object-position: top center;
+}
+
+/* Tall trust-column shot: show promises / rating, not the balance header */
+.slide-visual img[src*="kassa-06"] {
+  object-position: bottom center;
 }
 
 .slide-visual figcaption {
