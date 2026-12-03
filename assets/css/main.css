@@ -412,15 +412,17 @@ html.lang-switching .lang-fade-target {
 
 .case-card__visual {
   position: relative;
-  min-height: 280px;
+  height: 320px;
+  min-height: 320px;
   border-radius: 22px;
   background:
     radial-gradient(circle at 28% 12%, #ffffff 0%, rgba(255, 255, 255, 0.7) 42%, transparent 70%),
     linear-gradient(165deg, #ffffff 0%, var(--mock-stage) 55%, var(--mock-stage-deep) 100%);
   overflow: hidden;
-  display: grid;
-  place-items: end center;
-  padding: 28px 22px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px 22px 0;
   color: inherit;
   border: 1px solid rgba(22, 22, 22, 0.04);
 }
@@ -436,10 +438,14 @@ html.lang-switching .lang-fade-target {
 }
 
 .case-card__visual img {
+  display: block;
   width: min(100%, 520px);
+  height: 268px;
+  object-fit: cover;
+  object-position: top center;
   border-radius: 12px 12px 0 0;
   box-shadow: var(--shadow-mock);
-  transform: translateY(12px);
+  transform: translateY(10px);
   transition: transform 0.55s var(--ease);
 }
 
@@ -872,7 +878,13 @@ html.lang-switching .lang-fade-target {
   }
 
   .case-card__visual {
-    min-height: 220px;
+    height: 260px;
+    min-height: 260px;
+    padding: 18px 16px 0;
+  }
+
+  .case-card__visual img {
+    height: 220px;
   }
 
   .case-meta,
