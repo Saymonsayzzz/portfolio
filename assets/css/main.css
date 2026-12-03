@@ -939,8 +939,12 @@ html.lang-switching .lang-fade-target {
   }
 
   .case-hero__visual {
-    padding: 22px 14px 0;
+    padding: 22px 14px 18px;
     border-radius: 22px;
+  }
+
+  .media-block {
+    padding: 12px 12px 0;
   }
 
   .footer {
