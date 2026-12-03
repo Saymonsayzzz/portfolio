@@ -127,11 +127,12 @@
 
     langBusy = true;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReduced = prefersReducedMotion();
     if (prefersReduced) {
       lang = next;
       localStorage.setItem(STORAGE_KEY, lang);
       applyLocale();
+      playHeroScramble();
       langBusy = false;
       return;
     }
@@ -156,6 +157,7 @@
         applyLocale();
       }
       document.documentElement.classList.remove("lang-vt");
+      playHeroScramble();
       langBusy = false;
       return;
     }
@@ -168,6 +170,7 @@
     document.documentElement.classList.add("lang-switching");
     await new Promise((resolve) => window.setTimeout(resolve, 220));
     applyLocale();
+    playHeroScramble();
     requestAnimationFrame(() => {
       releaseLayoutHeights(locks);
       requestAnimationFrame(() => {
@@ -240,6 +243,138 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  const SCRAMBLE_GLYPHS = {
+    ru: "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯабвгдежзиклмнопрстуфхцчшэюя0123456789#%&*+=/<>",
+    en: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=/<>",
+  };
+
+  let scrambleToken = 0;
+
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function isStaticScrambleChar(ch) {
+    return ch === " " || ch === "\u00a0" || /[\p{P}\p{S}]/u.test(ch);
+  }
+
+  function whenFontsReady(cb) {
+    let done = false;
+    const run = () => {
+      if (done) return;
+      done = true;
+      cb();
+    };
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(run).catch(run);
+    }
+    window.setTimeout(run, 400);
+  }
+
+  function decodeScramble(els, glyphs, token, done) {
+    const cells = [];
+    const texts = els.map((el) => el.textContent);
+
+    els.forEach((el, li) => {
+      const full = texts[li];
+      let word = null;
+      el.setAttribute("aria-label", full.replace(/\u00a0/g, " "));
+      el.textContent = "";
+
+      full.split("").forEach((ch, i) => {
+        const cell = document.createElement("span");
+        cell.setAttribute("aria-hidden", "true");
+        cell.textContent = ch;
+
+        if (isStaticScrambleChar(ch)) {
+          cell.className = "sc ok";
+          el.appendChild(cell);
+          word = null;
+          return;
+        }
+
+        if (!word) {
+          word = document.createElement("span");
+          word.className = "sw";
+          el.appendChild(word);
+        }
+        cell.className = "sc";
+        word.appendChild(cell);
+        cells.push({
+          el: cell,
+          to: ch,
+          at: 60 + li * 70 + i * 16 + Math.random() * 200,
+          tick: 0,
+          done: false,
+        });
+      });
+    });
+
+    const widths = cells.map((c) => c.el.getBoundingClientRect().width);
+    cells.forEach((c, k) => {
+      c.el.style.width = `${widths[k].toFixed(2)}px`;
+      c.el.classList.add("is-run");
+    });
+
+    let t0 = null;
+    function frame(t) {
+      if (token !== scrambleToken) return;
+      if (t0 === null) t0 = t;
+      const now = t - t0;
+      let left = 0;
+
+      cells.forEach((c) => {
+        if (c.done) return;
+        if (now >= c.at) {
+          c.done = true;
+          c.el.textContent = c.to;
+          c.el.className = "sc is-run ok";
+        } else {
+          left += 1;
+          if (now >= c.tick) {
+            c.el.textContent = glyphs[(Math.random() * glyphs.length) | 0];
+            c.tick = now + 50;
+          }
+        }
+      });
+
+      if (left) {
+        requestAnimationFrame(frame);
+      } else {
+        els.forEach((el, li) => {
+          el.textContent = texts[li];
+          el.removeAttribute("aria-label");
+        });
+        if (done) done();
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function playHeroScramble({ waitFonts = false } = {}) {
+    const title = document.querySelector(".hero h1");
+    const lead = document.querySelector(".hero-lead");
+    if (!title || !lead) return;
+
+    const token = ++scrambleToken;
+    title.textContent = t("hello");
+    lead.textContent = t("lead");
+
+    if (prefersReducedMotion()) return;
+
+    const run = () => {
+      if (token !== scrambleToken) return;
+      title.textContent = t("hello");
+      lead.textContent = t("lead");
+      const glyphs = SCRAMBLE_GLYPHS[lang] || SCRAMBLE_GLYPHS.en;
+      decodeScramble([title, lead], glyphs, token);
+    };
+
+    if (waitFonts) whenFontsReady(run);
+    else run();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     setupLangSwitch();
     setupCopyMail();
@@ -247,5 +382,6 @@
     setupHeader();
     applyCommon();
     applyCasePage();
+    playHeroScramble({ waitFonts: true });
   });
 })();

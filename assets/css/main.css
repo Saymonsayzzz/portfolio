@@ -294,8 +294,7 @@ html.lang-switching .lang-fade-target {
   letter-spacing: -0.0105em;
   word-spacing: -0.32em;
   font-weight: 500;
-  opacity: 0;
-  animation: rise 0.8s var(--ease) 0.18s forwards;
+  color: var(--ink);
 }
 
 .hero-lead {
@@ -304,8 +303,25 @@ html.lang-switching .lang-fade-target {
   font-size: clamp(17px, 2.4vw, 20px);
   line-height: 1.45;
   color: var(--ink-soft);
-  opacity: 0;
-  animation: rise 0.8s var(--ease) 0.24s forwards;
+}
+
+/* Scramble decode: unsettled glyphs dim, settled take parent color */
+.hero .sw {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero .sc {
+  color: var(--muted);
+}
+
+.hero .sc.is-run {
+  display: inline-block;
+  text-align: center;
+}
+
+.hero .sc.ok {
+  color: inherit;
 }
 
 .cta-stack {
@@ -998,8 +1014,6 @@ html.lang-switching .lang-fade-target {
   }
 
   .portrait,
-  .hero h1,
-  .hero-lead,
   .cta-stack,
   .case-card,
   .case-section {
