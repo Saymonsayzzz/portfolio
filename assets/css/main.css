@@ -111,14 +111,15 @@ button {
   letter-spacing: -0.01em;
   color: var(--muted);
   display: inline-block;
-  min-width: 11.5ch;
+  min-width: 17ch;
   white-space: nowrap;
 }
 
 .header-actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 12.5ch;
   align-items: center;
-  gap: 10px;
+  column-gap: 10px;
   flex-shrink: 0;
 }
 
@@ -222,10 +223,13 @@ html.lang-switching .lang-fade-target {
   font-size: 14px;
   color: var(--muted);
   font-weight: 500;
-  display: inline-block;
-  min-width: 8.5ch;
+  display: block;
+  width: 12.5ch;
+  min-width: 12.5ch;
+  max-width: 12.5ch;
   text-align: right;
   white-space: nowrap;
+  overflow: hidden;
 }
 
 .hero {
