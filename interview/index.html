@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interview decks · 3 cases · Semyon Shevchenko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;560;600;650;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="deck.css" />
+  </head>
+  <body>
+    <header class="deck-chrome">
+      <div class="deck-brand">
+        <span data-i18n="brand">Семён Шевченко</span>
+        <span class="deck-brand__sep">·</span>
+        <span data-i18n="deckLabel">Interview · 3 cases</span>
+      </div>
+      <div class="deck-tools">
+        <nav class="case-jump" aria-label="Sections">
+          <button type="button" data-jump="hub" class="is-active" data-i18n="jumpHub">Обзор</button>
+          <button type="button" data-jump="kassa"><span class="mono">01</span> <span data-i18n="jumpKassa">Касса</span></button>
+          <button type="button" data-jump="challenge"><span class="mono">02</span> <span data-i18n="jumpChallenge">Челлендж</span></button>
+          <button type="button" data-jump="home"><span class="mono">03</span> <span data-i18n="jumpHome">Partner</span></button>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language" data-lang="ru">
+          <span class="lang-switch__thumb" aria-hidden="true"></span>
+          <button type="button" data-lang="ru" class="is-active">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="deck" id="deck" tabindex="0" aria-live="polite"></main>
+
+    <footer class="deck-footer">
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous">←</button>
+      <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+      <span class="section-pill" id="sectionPill">Обзор</span>
+      <span class="slide-count" id="slideCount">1 / 1</span>
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="Next">→</button>
+    </footer>
+
+    <script src="deck.js"></script>
+  </body>
+</html>
