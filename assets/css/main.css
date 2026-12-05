@@ -929,14 +929,77 @@ html.js .hero-lead:not(.is-decode-on) {
     order: 0;
   }
 
+  .cases {
+    width: 100%;
+  }
+
+  .case-card {
+    padding: 0 0 24px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .case-card__body {
+    padding: 18px 20px 0;
+  }
+
   .case-card__visual {
-    height: 260px;
-    min-height: 260px;
-    padding: 0 16px;
+    height: 280px;
+    min-height: 280px;
+    padding: 24px 0 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
   }
 
   .case-card__visual img {
-    height: 244px;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    border-radius: 12px 12px 0 0;
+    transform: translateY(0);
+  }
+
+  .case-card:hover .case-card__visual img {
+    transform: translateY(0);
+  }
+
+  .case-hero {
+    width: 100%;
+  }
+
+  .case-hero__visual {
+    max-width: none;
+    border-radius: 0;
+    padding: 24px 0 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .case-hero__visual img {
+    width: 100%;
+    max-width: none;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .media-block {
+    width: calc(100% + 40px);
+    max-width: none;
+    margin-left: -20px;
+    margin-right: -20px;
+    border-radius: 0;
+    padding: 24px 0 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .media-block img {
+    border-radius: 12px 12px 0 0;
+  }
+
+  .media-block figcaption {
+    padding: 14px 20px 16px;
   }
 
   .case-meta,
@@ -990,18 +1053,13 @@ html.js .hero-lead:not(.is-decode-on) {
     gap: 16px;
   }
 
-  .case-card {
-    padding: 16px;
-    border-radius: 22px;
+  .case-card__body {
+    padding: 16px 20px 0;
   }
 
-  .case-hero__visual {
-    padding: 22px 14px 18px;
-    border-radius: 22px;
-  }
-
-  .media-block {
-    padding: 12px 12px 0;
+  .case-card__visual {
+    height: 260px;
+    min-height: 260px;
   }
 
   .footer {
