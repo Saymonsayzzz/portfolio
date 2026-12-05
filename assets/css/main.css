@@ -1029,6 +1029,11 @@ html.js .hero-lead:not(.is-decode-on) {
     min-height: 56px;
   }
 
+  .header-actions {
+    grid-template-columns: auto;
+    column-gap: 0;
+  }
+
   .year-tag {
     display: none;
   }
