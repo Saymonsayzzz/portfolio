@@ -349,6 +349,11 @@ html.lang-switching .lang-fade-target {
   color: var(--ink-soft);
 }
 
+html.js .hero h1:not(.is-decode-on),
+html.js .hero-lead:not(.is-decode-on) {
+  visibility: hidden;
+}
+
 /* Scramble decode: unsettled glyphs dim, settled take parent color */
 .hero .sw {
   display: inline-block;
@@ -491,7 +496,7 @@ html.lang-switching .lang-fade-target {
 .case-card {
   --stack-index: 0;
   --stack-scale: 1;
-  --stack-bright: 1;
+  --stack-dim: 0;
   display: block;
   position: relative;
   padding: 0;
@@ -520,11 +525,22 @@ html.lang-switching .lang-fade-target {
   overflow: hidden;
   overflow: clip;
   isolation: isolate;
+  position: relative;
   transform: scale(var(--stack-scale));
-  filter: brightness(var(--stack-bright, 1));
   transform-origin: center top;
-  will-change: transform, filter;
+  backface-visibility: hidden;
   transition: box-shadow 0.35s var(--ease);
+}
+
+.case-card__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(20, 20, 18, 0.18);
+  opacity: var(--stack-dim, 0);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .case-card__visual {
@@ -1144,8 +1160,11 @@ html.lang-switching .lang-fade-target {
     filter: none !important;
     opacity: 1 !important;
     --stack-scale: 1 !important;
-    --stack-bright: 1 !important;
-    will-change: auto;
+    --stack-dim: 0 !important;
+  }
+
+  .cases--stack.is-stack-fallback .case-card__inner::after {
+    display: none;
   }
 }
 
@@ -1274,7 +1293,10 @@ html.lang-switching .lang-fade-target {
     filter: none !important;
     opacity: 1 !important;
     --stack-scale: 1 !important;
-    --stack-bright: 1 !important;
-    will-change: auto;
+    --stack-dim: 0 !important;
+  }
+
+  .cases--stack .case-card__inner::after {
+    display: none;
   }
 }

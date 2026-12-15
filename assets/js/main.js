@@ -255,14 +255,24 @@
     const mqMobile = window.matchMedia("(max-width: 767px)");
     let raf = 0;
     let active = true;
+    const state = cards.map(() => ({ scale: 1, dim: 0 }));
+
+    function easeSmooth(t) {
+      return t * t * (3 - 2 * t);
+    }
 
     function canScale() {
       return active && !prefersReducedMotion() && !mqMobile.matches;
     }
 
     function resetCards() {
+      state.forEach((s) => {
+        s.scale = 1;
+        s.dim = 0;
+      });
       cards.forEach((card) => {
         card.style.removeProperty("--stack-scale");
+        card.style.removeProperty("--stack-dim");
         card.style.removeProperty("--stack-bright");
         card.style.transform = "";
         card.style.filter = "";
@@ -292,25 +302,42 @@
       const styles = getComputedStyle(stack);
       const topBase = parseFloat(styles.getPropertyValue("--stack-top-base")) || 88;
       const step = parseFloat(styles.getPropertyValue("--stack-step")) || 28;
+      let moving = false;
 
       cards.forEach((card, i) => {
+        const inner = card.querySelector(".case-card__inner");
         const next = cards[i + 1];
-        if (!next) {
-          card.style.setProperty("--stack-scale", "1");
-          card.style.setProperty("--stack-bright", "1");
-          return;
+        let targetScale = 1;
+        let targetDim = 0;
+        if (next) {
+          const stickyTop = topBase + i * step;
+          const nextTop = next.getBoundingClientRect().top;
+          const span = Math.max(180, card.offsetHeight);
+          const raw = clamp(1 - (nextTop - stickyTop) / span, 0, 1);
+          const progress = easeSmooth(raw);
+          targetScale = 1 - progress * 0.05;
+          targetDim = progress * 0.22;
         }
-
-        const stickyTop = topBase + i * step;
-        const nextTop = next.getBoundingClientRect().top;
-        // 0 = next card still below this sticky slot; 1 = fully covering it
-        const progress = clamp(1 - (nextTop - stickyTop) / (card.offsetHeight * 0.72), 0, 1);
-        const scale = 1 - progress * 0.055; // ~0.945 when covered
-        const bright = 1 - progress * 0.12;
-
-        card.style.setProperty("--stack-scale", scale.toFixed(4));
-        card.style.setProperty("--stack-bright", bright.toFixed(4));
+        const s = state[i];
+        s.scale += (targetScale - s.scale) * 0.28;
+        s.dim += (targetDim - s.dim) * 0.28;
+        if (Math.abs(targetScale - s.scale) > 0.0005 || Math.abs(targetDim - s.dim) > 0.0005) {
+          moving = true;
+        } else {
+          s.scale = targetScale;
+          s.dim = targetDim;
+        }
+        const scale = s.scale.toFixed(4);
+        const dim = s.dim.toFixed(4);
+        card.style.setProperty("--stack-scale", scale);
+        card.style.setProperty("--stack-dim", dim);
+        if (inner) {
+          inner.style.transform = `scale(${scale})`;
+          inner.style.filter = "";
+        }
       });
+
+      if (moving) raf = requestAnimationFrame(updateStack);
     }
 
     function onScroll() {
@@ -582,15 +609,22 @@
     const token = ++scrambleToken;
     title.textContent = t("hello");
     lead.textContent = t("lead");
-    title.classList.add("is-decode-on");
-    lead.classList.add("is-decode-on");
 
-    if (prefersReducedMotion()) return;
+    const reveal = () => {
+      title.classList.add("is-decode-on");
+      lead.classList.add("is-decode-on");
+    };
+
+    if (prefersReducedMotion()) {
+      reveal();
+      return;
+    }
 
     const run = () => {
       if (token !== scrambleToken) return;
       title.textContent = t("hello");
       lead.textContent = t("lead");
+      reveal();
       const glyphs = SCRAMBLE_GLYPHS[lang] || SCRAMBLE_GLYPHS.en;
       decodeScramble([title, lead], glyphs, token);
     };
@@ -608,5 +642,6 @@
     setupCaseNav();
     applyCommon();
     applyCasePage();
+    playHeroScramble({ waitFonts: true });
   });
 })();
