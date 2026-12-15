@@ -8,14 +8,56 @@
     <style>
       /* Kassa mockups are cropped to the UI; wells clip, they don't add a black mat.
          Comparison/grid shots keep square corners so corner labels aren't eaten. */
+      .case-hero {
+        text-align: left;
+      }
       .case-hero__visual,
       .media-block {
         background: transparent;
         border: 0;
       }
-      .case-hero__visual,
       .media-block--labels {
         border-radius: 0;
+      }
+      .kassa-compare {
+        display: grid;
+        gap: 22px;
+      }
+      .kassa-compare__label {
+        margin: 0 0 10px;
+        font-size: 13px;
+        letter-spacing: 0.01em;
+        color: var(--muted);
+      }
+      .kassa-compare__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        align-items: start;
+      }
+      .kassa-compare__grid figure {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        overflow: clip;
+        background: transparent;
+        box-shadow: var(--shadow-soft);
+      }
+      .kassa-compare__grid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+      @media (max-width: 900px) {
+        .kassa-compare__grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -46,8 +88,65 @@
 
     <main>
       <section class="case-hero">
-        <div class="case-hero__visual">
-          <img src="../assets/img/cases/imported-kassa-03.jpg?v=crop-mat" alt="Cashier deposit methods modal" />
+        <div class="kassa-compare">
+          <div class="kassa-compare__group">
+            <p class="kassa-compare__label" data-case-i18n="compareBefore">Было</p>
+            <div class="kassa-compare__grid">
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-before-deposit.webp?v=owner-6"
+                  width="880"
+                  height="572"
+                  alt="Old cashier: deposit methods"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-before-amount.webp?v=owner-6"
+                  width="880"
+                  height="572"
+                  alt="Old cashier: choose amount"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-before-cashier.webp?v=owner-6"
+                  width="880"
+                  height="572"
+                  alt="Old cashier: processing deposit"
+                />
+              </figure>
+            </div>
+          </div>
+          <div class="kassa-compare__group">
+            <p class="kassa-compare__label" data-case-i18n="compareAfter">Стало</p>
+            <div class="kassa-compare__grid">
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-after-methods.webp?v=owner-6"
+                  width="880"
+                  height="550"
+                  alt="New cashier: methods, tabs, and repeat deposit"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-after-binance.webp?v=owner-6"
+                  width="880"
+                  height="550"
+                  alt="New cashier: Binance Pay amount step"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-after-done.webp?v=owner-6"
+                  width="880"
+                  height="550"
+                  alt="New cashier: payment completed"
+                />
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -229,7 +328,7 @@
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="../assets/js/i18n.js?v=figma-stack-11"></script>
+    <script src="../assets/js/i18n.js?v=figma-stack-12"></script>
     <script src="../assets/js/main.js?v=figma-stack-v2b"></script>
   </body>
 </html>
