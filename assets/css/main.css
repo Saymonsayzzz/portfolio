@@ -145,6 +145,35 @@ button {
   white-space: nowrap;
 }
 
+.header-cases {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.header-cases a {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.header-cases a:hover {
+  color: var(--ink);
+}
+
+.header-cases a.is-active {
+  color: var(--ink);
+  background: var(--surface);
+}
+
 .header-actions {
   display: grid;
   grid-template-columns: auto 12.5ch;
@@ -467,6 +496,7 @@ html.lang-switching .lang-fade-target {
   transform-origin: center top;
   will-change: transform, filter;
   transition: box-shadow 0.35s var(--ease);
+  scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
 .cases--stack .case-card {
@@ -1078,6 +1108,25 @@ html.lang-switching .lang-fade-target {
 
   .year-tag {
     display: none;
+  }
+
+  .site-header__inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .header-cases {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0 0 10px;
+    overflow-x: auto;
+  }
+
+  .header-cases a {
+    padding: 5px 10px;
+    font-size: 12px;
   }
 
   .hero {

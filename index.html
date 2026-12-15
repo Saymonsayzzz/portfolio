@@ -14,12 +14,17 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/main.css?v=figma-stack-8" />
+    <link rel="stylesheet" href="assets/css/main.css?v=figma-stack-9" />
   </head>
   <body>
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href="index.html" data-i18n="brand">Семён Шевченко</a>
+        <nav class="header-cases" aria-label="Кейсы">
+          <a href="#case-kassa" data-case-jump="kassa" data-i18n="navKassa">Касса</a>
+          <a href="#case-challenge" data-case-jump="challenge" data-i18n="navChallenge">Челлендж</a>
+          <a href="#case-partner" data-case-jump="partner" data-i18n="navPartner">Партнёры</a>
+        </nav>
         <div class="header-actions">
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" data-lang="ru" class="is-active">RU</button>
@@ -105,7 +110,7 @@
       </section>
 
       <section class="cases cases--stack" aria-label="Case studies">
-        <article class="case-card" style="--stack-index: 0">
+        <article class="case-card" id="case-kassa" style="--stack-index: 0">
           <div class="case-card__body">
             <div class="case-card__copy">
               <h2>
@@ -132,7 +137,7 @@
           </a>
         </article>
 
-        <article class="case-card" style="--stack-index: 1">
+        <article class="case-card" id="case-challenge" style="--stack-index: 1">
           <div class="case-card__body">
             <div class="case-card__copy">
               <h2>
@@ -158,7 +163,7 @@
           </a>
         </article>
 
-        <article class="case-card" style="--stack-index: 2">
+        <article class="case-card" id="case-partner" style="--stack-index: 2">
           <div class="case-card__body">
             <div class="case-card__copy">
               <h2>
@@ -253,7 +258,7 @@
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="assets/js/i18n.js?v=figma-stack-8"></script>
-    <script src="assets/js/main.js?v=figma-stack-8"></script>
+    <script src="assets/js/i18n.js?v=figma-stack-9"></script>
+    <script src="assets/js/main.js?v=figma-stack-9"></script>
   </body>
 </html>

@@ -44,6 +44,9 @@
 
   function applyCommon() {
     document.documentElement.lang = lang;
+    const caseNav = document.querySelector(".header-cases");
+    if (caseNav) caseNav.setAttribute("aria-label", t("navCases"));
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const value = t(key);
@@ -340,6 +343,88 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  function setupCaseNav() {
+    const nav = document.querySelector(".header-cases");
+    if (!nav) return;
+    const links = [...nav.querySelectorAll("[data-case-jump]")];
+    if (!links.length) return;
+    const cards = links
+      .map((a) => document.getElementById(`case-${a.dataset.caseJump}`))
+      .filter(Boolean);
+    if (!cards.length) return;
+
+    let flowTops = [];
+
+    function headerOffset() {
+      const header = document.querySelector(".site-header");
+      return header ? header.getBoundingClientRect().height : 64;
+    }
+
+    function stickyTop(i) {
+      const root = document.querySelector(".cases--stack") || document.documentElement;
+      const styles = getComputedStyle(root);
+      const base = parseFloat(styles.getPropertyValue("--stack-top-base")) || 88;
+      const step = parseFloat(styles.getPropertyValue("--stack-step")) || 28;
+      return base + i * step;
+    }
+
+    function inFlowTop(el) {
+      const marker = document.createElement("div");
+      marker.setAttribute("aria-hidden", "true");
+      marker.style.cssText = "height:0;margin:0;padding:0;border:0;overflow:hidden";
+      el.parentNode.insertBefore(marker, el);
+      const top = marker.getBoundingClientRect().top + window.scrollY;
+      marker.remove();
+      return top;
+    }
+
+    function refreshTops() {
+      flowTops = cards.map(inFlowTop);
+    }
+
+    function scrollToIndex(i) {
+      if (i < 0 || i >= flowTops.length) return;
+      const y = Math.max(0, flowTops[i] - stickyTop(i));
+      window.scrollTo({
+        top: y,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    }
+
+    nav.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-case-jump]");
+      if (!a || !nav.contains(a)) return;
+      const i = links.indexOf(a);
+      if (i < 0) return;
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, "", a.getAttribute("href"));
+      scrollToIndex(i);
+    });
+
+    function updateActive() {
+      if (!flowTops.length) return;
+      const y = window.scrollY + 8;
+      let current = 0;
+      flowTops.forEach((top, i) => {
+        if (y >= top - stickyTop(i)) current = i;
+      });
+      const inCases = y >= flowTops[0] - stickyTop(0) - 40;
+      links.forEach((a, i) => a.classList.toggle("is-active", inCases && i === current));
+    }
+
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", () => {
+      refreshTops();
+      updateActive();
+    });
+    refreshTops();
+    updateActive();
+
+    const hash = (location.hash || "").replace(/^#/, "");
+    const hashIndex = cards.findIndex((card) => card.id === hash);
+    if (hashIndex >= 0) window.requestAnimationFrame(() => scrollToIndex(hashIndex));
+  }
+
   const SCRAMBLE_GLYPHS = {
     ru: "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯабвгдежзиклмнопрстуфхцчшэюя0123456789#%&*+=/<>",
     en: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&*+=/<>",
@@ -480,6 +565,7 @@
     setupReveal();
     setupCaseStack();
     setupHeader();
+    setupCaseNav();
     applyCommon();
     applyCasePage();
   });

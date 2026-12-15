@@ -2,6 +2,10 @@ window.PORTFOLIO_I18N = {
   ru: {
     brand: "Семён Шевченко",
     yearTag: "Портфолио ’26",
+    navCases: "Кейсы",
+    navKassa: "Касса",
+    navChallenge: "Челлендж",
+    navPartner: "Партнёры",
     hello: "Привет, я Семён!",
     lead:
       "Превращаю пользовательский опыт в выручку. Там, где пользователь сомневается и уходит, выстраиваю доверие и позволяю вернуться.",
@@ -52,6 +56,10 @@ window.PORTFOLIO_I18N = {
   en: {
     brand: "Semyon Shevchenko",
     yearTag: "Portfolio ’26",
+    navCases: "Cases",
+    navKassa: "Kassa",
+    navChallenge: "Challenge",
+    navPartner: "Partner",
     hello: "Hey, it’s Semyon!",
     lead:
       "I turn user experience into revenue. Where people hesitate and leave, I build trust so they come back.",
