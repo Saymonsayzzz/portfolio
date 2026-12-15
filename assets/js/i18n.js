@@ -4,7 +4,7 @@ window.PORTFOLIO_I18N = {
     yearTag: "Портфолио ’26",
     hello: "Привет, я Семён!",
     lead:
-      "Продуктовый дизайнер с опытом 5+ лет в финтехе, платёжных сценариях и сложных веб-интерфейсах.",
+      "Превращаю пользовательский опыт в выручку. Там, где пользователь сомневается и уходит, выстраиваю доверие и позволяю вернуться.",
     ctaMail: "Почта",
     ctaCv: "CV",
     ctaCvDetail: "PDF · скачать",
@@ -17,8 +17,8 @@ window.PORTFOLIO_I18N = {
     back: "Назад",
     footerTitle: "Спасибо, что заглянули",
     footerLead: "Если хотите обсудить продукт или посмотреть кейсы подробнее — напишите.",
-    // Kassa card
-    kassaTitle: "Касса, деньги 2 бренда",
+    // Homepage card copy (Figma); case pages keep titles via CASE_I18N
+    kassaTitle: "Пополнение начинается с доверия",
     kassaImpact:
       "Редизайн кассы трейдинговой платформы: вывод и история с первого экрана, депозит в удобном порядке.",
     kassaRole: "Product Designer",
@@ -28,8 +28,7 @@ window.PORTFOLIO_I18N = {
     kassaMetric1Label: "1-й депозит · бренд 2",
     kassaMetric2: "25,0%",
     kassaMetric2Label: "1-й депозит · бренд 1",
-    // Challenge card
-    challengeTitle: "Дуолинго с деньгами",
+    challengeTitle: "Серия, которую жалко прервать",
     challengeImpact:
       "Ежедневный челлендж с кешбеком: семидневная серия, награду нужно забирать самому.",
     challengeRole: "Product Designer",
@@ -39,8 +38,7 @@ window.PORTFOLIO_I18N = {
     challengeMetric1Label: "торгуют 7 дней подряд",
     challengeMetric2: "4,5→5,5",
     challengeMetric2Label: "торговых дней / мес",
-    // Partner card
-    partnerTitle: "Партнерский каминг-аут",
+    partnerTitle: "«Почему у меня $0?»",
     partnerImpact:
       "Редизайн Home кабинета партнёров: у новичков шаги и калькулятор, у опытных — метрики.",
     partnerRole: "Product Designer",
@@ -56,7 +54,7 @@ window.PORTFOLIO_I18N = {
     yearTag: "Portfolio ’26",
     hello: "Hey, it’s Semyon!",
     lead:
-      "I’m a Product Designer with 5+ years of experience in fintech, payment flows, and complex web interfaces.",
+      "I turn user experience into revenue. Where people hesitate and leave, I build trust so they come back.",
     ctaMail: "Mail",
     ctaCv: "CV",
     ctaCvDetail: "PDF · download",
@@ -69,7 +67,7 @@ window.PORTFOLIO_I18N = {
     back: "Back",
     footerTitle: "Thanks for stopping by",
     footerLead: "If you’d like to talk about a product or dig into a case — reach out.",
-    kassaTitle: "Cashier, money · 2 brands",
+    kassaTitle: "Top-up starts with trust",
     kassaImpact:
       "Cashier redesign for a trading platform: withdrawal and history on the first screen, deposit in a clearer order.",
     kassaRole: "Product Designer",
@@ -79,7 +77,7 @@ window.PORTFOLIO_I18N = {
     kassaMetric1Label: "1st deposit · brand 2",
     kassaMetric2: "25.0%",
     kassaMetric2Label: "1st deposit · brand 1",
-    challengeTitle: "Duolingo with money",
+    challengeTitle: "A streak you’d hate to break",
     challengeImpact:
       "Daily cashback challenge as a seven-day streak you claim yourself.",
     challengeRole: "Product Designer",
@@ -89,7 +87,7 @@ window.PORTFOLIO_I18N = {
     challengeMetric1Label: "trade 7 days in a row",
     challengeMetric2: "4.5→5.5",
     challengeMetric2Label: "trading days / month",
-    partnerTitle: "Partner coming-out",
+    partnerTitle: "“Why is mine $0?”",
     partnerImpact:
       "Partner cabinet Home redesign: newcomers get steps and an earnings calculator; active partners get metrics.",
     partnerRole: "Product Designer",

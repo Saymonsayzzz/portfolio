@@ -8,14 +8,13 @@
       name="description"
       content="Product Designer with 5+ years in fintech, payment flows, and partner platforms."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      href="assets/fonts/buka-mono/BukaMono-Medium.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap"
+      rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/main.css?v=portrait-2" />
+    <link rel="stylesheet" href="assets/css/main.css?v=figma-stack-1" />
   </head>
   <body>
     <header class="site-header">
@@ -34,12 +33,20 @@
     <main>
       <section class="hero">
         <div class="portrait">
-          <img src="assets/img/portrait/semyon-hero.jpg?v=portrait-2" alt="Semyon Shevchenko" width="1200" height="1600" />
+          <img
+            src="assets/img/portrait/semyon-hero.jpg?v=portrait-2"
+            alt="Semyon Shevchenko"
+            width="1200"
+            height="1600"
+          />
         </div>
-        <h1 data-i18n="hello">Привет, я Семён!</h1>
-        <p class="hero-lead" data-i18n="lead">
-          Продуктовый дизайнер с опытом 5+ лет в финтехе, платёжных сценариях и сложных веб-интерфейсах.
-        </p>
+        <div class="hero__copy">
+          <h1 data-i18n="hello">Привет, я Семён!</h1>
+          <p class="hero-lead" data-i18n="lead">
+            Превращаю пользовательский опыт в выручку. Там, где пользователь сомневается и уходит,
+            выстраиваю доверие и позволяю вернуться.
+          </p>
+        </div>
 
         <div class="cta-stack">
           <a
@@ -48,40 +55,32 @@
             data-copy-email="sem.shev2002@gmail.com"
           >
             <span class="cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="7" />
-                <path d="M9 12h6" />
-              </svg>
+              <img src="assets/img/icons/mail.svg" alt="" width="18" height="18" />
             </span>
             <span class="cta__label">
               <strong data-i18n="ctaMail">Почта</strong>
               <span>sem.shev2002@gmail.com</span>
             </span>
             <span class="cta__action" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="8" y="8" width="11" height="11" rx="2" />
-                <path d="M6 16V6a2 2 0 0 1 2-2h10" />
-              </svg>
+              <img src="assets/img/icons/copy.svg" alt="" width="18" height="18" />
             </span>
           </a>
 
-          <a class="cta" href="https://semyon-shevchenko.site/assets/CV_Semyon_Shevchenko.pdf" target="_blank" rel="noopener">
+          <a
+            class="cta"
+            href="https://semyon-shevchenko.site/assets/CV_Semyon_Shevchenko.pdf"
+            target="_blank"
+            rel="noopener"
+          >
             <span class="cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M7 3h7l4 4v14H7z" />
-                <path d="M14 3v4h4" />
-                <path d="M9 13h6M9 17h6" />
-              </svg>
+              <img src="assets/img/icons/cv.svg" alt="" width="18" height="18" />
             </span>
             <span class="cta__label">
               <strong data-i18n="ctaCv">CV</strong>
               <span data-i18n="ctaCvDetail">PDF · скачать</span>
             </span>
             <span class="cta__action" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M7 17L17 7" />
-                <path d="M9 7h8v8" />
-              </svg>
+              <img src="assets/img/icons/external-dark.svg" alt="" width="18" height="18" />
             </span>
           </a>
 
@@ -92,29 +91,22 @@
             rel="noopener"
           >
             <span class="cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M20.7 4.4 3.9 10.9c-1.1.4-1.1 1.1-.2 1.4l4.3 1.3 1.7 5.1c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.7-1.3-1.3Z"
-                />
-              </svg>
+              <img src="assets/img/icons/telegram.svg" alt="" width="18" height="18" />
             </span>
             <span class="cta__label">
               <strong data-i18n="ctaTelegram">Telegram</strong>
               <span>@saymonsayzzz</span>
             </span>
             <span class="cta__action" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M7 17L17 7" />
-                <path d="M9 7h8v8" />
-              </svg>
+              <img src="assets/img/icons/external-light.svg" alt="" width="18" height="18" />
             </span>
           </a>
         </div>
       </section>
 
-      <section class="cases" aria-label="Case studies">
-        <article class="case-card">
-          <a class="case-card__visual" href="cases/kassa.html" aria-label="Kassa case study">
+      <section class="cases cases--stack" aria-label="Case studies">
+        <article class="case-card case-card--image-left" style="--stack-index: 0">
+          <a class="case-card__visual case-card__visual--flush" href="cases/kassa.html" aria-label="Kassa case study">
             <img
               src="assets/img/cases/imported-kassa-01.jpg"
               alt="Cashier UI with deposit, withdrawal and history"
@@ -122,43 +114,41 @@
             />
           </a>
           <div class="case-card__body">
-            <h2>
-              <a class="case-card__title-link" href="cases/kassa.html" data-i18n="kassaTitle"
-                >Касса, деньги 2 бренда</a
-              >
-            </h2>
-            <p class="case-card__impact" data-i18n="kassaImpact"></p>
-            <div class="case-meta">
-              <div>
-                <span data-i18n="role">Роль</span>
-                <strong data-i18n="kassaRole">Product Designer</strong>
-              </div>
-              <div>
-                <span data-i18n="timeline">Срок</span>
-                <strong data-i18n="kassaTime">2025–2026</strong>
-              </div>
-            </div>
-            <div class="metric-row">
-              <span class="metric-pill"
-                ><b data-i18n="kassaMetric1">26,4%</b>
-                <span data-i18n="kassaMetric1Label">1-й депозит · бренд 2</span></span
-              >
-              <span class="metric-pill"
-                ><b data-i18n="kassaMetric2">25,0%</b>
-                <span data-i18n="kassaMetric2Label">1-й депозит · бренд 1</span></span
-              >
+            <div class="case-card__copy">
+              <h2>
+                <a class="case-card__title-link" href="cases/kassa.html" data-i18n="kassaTitle"
+                  >Пополнение начинается с доверия</a
+                >
+              </h2>
+              <p class="case-card__impact" data-i18n="kassaImpact">
+                Редизайн кассы трейдинговой платформы: вывод и история с первого экрана, депозит в
+                удобном порядке.
+              </p>
             </div>
             <a class="case-study-btn" href="cases/kassa.html">
               <span data-i18n="caseStudy">Кейс</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M5 12h14" />
-                <path d="M13 6l6 6-6 6" />
-              </svg>
+              <img src="assets/img/icons/arrow.svg" alt="" width="16" height="16" />
             </a>
           </div>
         </article>
 
-        <article class="case-card">
+        <article class="case-card case-card--image-right" style="--stack-index: 1">
+          <div class="case-card__body">
+            <div class="case-card__copy">
+              <h2>
+                <a class="case-card__title-link" href="cases/challenge.html" data-i18n="challengeTitle"
+                  >Серия, которую жалко прервать</a
+                >
+              </h2>
+              <p class="case-card__impact" data-i18n="challengeImpact">
+                Ежедневный челлендж с кешбеком: семидневная серия, награду нужно забирать самому.
+              </p>
+            </div>
+            <a class="case-study-btn" href="cases/challenge.html">
+              <span data-i18n="caseStudy">Кейс</span>
+              <img src="assets/img/icons/arrow.svg" alt="" width="16" height="16" />
+            </a>
+          </div>
           <a class="case-card__visual" href="cases/challenge.html" aria-label="Challenge case study">
             <img
               src="assets/img/cases/imported-challenge-01.png"
@@ -166,44 +156,9 @@
               loading="lazy"
             />
           </a>
-          <div class="case-card__body">
-            <h2>
-              <a class="case-card__title-link" href="cases/challenge.html" data-i18n="challengeTitle"
-                >Дуолинго с деньгами</a
-              >
-            </h2>
-            <p class="case-card__impact" data-i18n="challengeImpact"></p>
-            <div class="case-meta">
-              <div>
-                <span data-i18n="role">Роль</span>
-                <strong data-i18n="challengeRole">Product Designer</strong>
-              </div>
-              <div>
-                <span data-i18n="timeline">Срок</span>
-                <strong data-i18n="challengeTime">2025–2026</strong>
-              </div>
-            </div>
-            <div class="metric-row">
-              <span class="metric-pill"
-                ><b data-i18n="challengeMetric1">9,8%→13%</b>
-                <span data-i18n="challengeMetric1Label">торгуют 7 дней подряд</span></span
-              >
-              <span class="metric-pill"
-                ><b data-i18n="challengeMetric2">4,5→5,5</b>
-                <span data-i18n="challengeMetric2Label">торговых дней / мес</span></span
-              >
-            </div>
-            <a class="case-study-btn" href="cases/challenge.html">
-              <span data-i18n="caseStudy">Кейс</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M5 12h14" />
-                <path d="M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </div>
         </article>
 
-        <article class="case-card">
+        <article class="case-card case-card--image-left" style="--stack-index: 2">
           <a class="case-card__visual" href="cases/partner.html" aria-label="Partner Home case study">
             <img
               src="assets/img/cases/partner-home-after-hero.png"
@@ -212,38 +167,20 @@
             />
           </a>
           <div class="case-card__body">
-            <h2>
-              <a class="case-card__title-link" href="cases/partner.html" data-i18n="partnerTitle"
-                >Партнерский каминг-аут</a
-              >
-            </h2>
-            <p class="case-card__impact" data-i18n="partnerImpact"></p>
-            <div class="case-meta">
-              <div>
-                <span data-i18n="role">Роль</span>
-                <strong data-i18n="partnerRole">Product Designer</strong>
-              </div>
-              <div>
-                <span data-i18n="timeline">Срок</span>
-                <strong data-i18n="partnerTime">2025–2026</strong>
-              </div>
-            </div>
-            <div class="metric-row">
-              <span class="metric-pill"
-                ><b data-i18n="partnerMetric1">+25%</b>
-                <span data-i18n="partnerMetric1Label">партнёры с 1-м FTD</span></span
-              >
-              <span class="metric-pill"
-                ><b data-i18n="partnerMetric2">−22%</b>
-                <span data-i18n="partnerMetric2Label">тикеты «что дальше?»</span></span
-              >
+            <div class="case-card__copy">
+              <h2>
+                <a class="case-card__title-link" href="cases/partner.html" data-i18n="partnerTitle"
+                  >«Почему у меня $0?»</a
+                >
+              </h2>
+              <p class="case-card__impact" data-i18n="partnerImpact">
+                Редизайн Home кабинета партнёров: у новичков шаги и калькулятор, у опытных —
+                метрики.
+              </p>
             </div>
             <a class="case-study-btn" href="cases/partner.html">
               <span data-i18n="caseStudy">Кейс</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M5 12h14" />
-                <path d="M13 6l6 6-6 6" />
-              </svg>
+              <img src="assets/img/icons/arrow.svg" alt="" width="16" height="16" />
             </a>
           </div>
         </article>
@@ -263,39 +200,31 @@
             data-copy-email="sem.shev2002@gmail.com"
           >
             <span class="cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="7" />
-                <path d="M9 12h6" />
-              </svg>
+              <img src="assets/img/icons/mail.svg" alt="" width="18" height="18" />
             </span>
             <span class="cta__label">
               <strong data-i18n="ctaMail">Почта</strong>
               <span>sem.shev2002@gmail.com</span>
             </span>
             <span class="cta__action" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="8" y="8" width="11" height="11" rx="2" />
-                <path d="M6 16V6a2 2 0 0 1 2-2h10" />
-              </svg>
+              <img src="assets/img/icons/copy.svg" alt="" width="18" height="18" />
             </span>
           </a>
-          <a class="cta" href="https://semyon-shevchenko.site/assets/CV_Semyon_Shevchenko.pdf" target="_blank" rel="noopener">
+          <a
+            class="cta"
+            href="https://semyon-shevchenko.site/assets/CV_Semyon_Shevchenko.pdf"
+            target="_blank"
+            rel="noopener"
+          >
             <span class="cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M7 3h7l4 4v14H7z" />
-                <path d="M14 3v4h4" />
-                <path d="M9 13h6M9 17h6" />
-              </svg>
+              <img src="assets/img/icons/cv.svg" alt="" width="18" height="18" />
             </span>
             <span class="cta__label">
               <strong data-i18n="ctaCv">CV</strong>
               <span data-i18n="ctaCvDetail">PDF · скачать</span>
             </span>
             <span class="cta__action" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M7 17L17 7" />
-                <path d="M9 7h8v8" />
-              </svg>
+              <img src="assets/img/icons/external-dark.svg" alt="" width="18" height="18" />
             </span>
           </a>
           <a
@@ -305,21 +234,14 @@
             rel="noopener"
           >
             <span class="cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M20.7 4.4 3.9 10.9c-1.1.4-1.1 1.1-.2 1.4l4.3 1.3 1.7 5.1c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.7-1.3-1.3Z"
-                />
-              </svg>
+              <img src="assets/img/icons/telegram.svg" alt="" width="18" height="18" />
             </span>
             <span class="cta__label">
               <strong data-i18n="ctaTelegram">Telegram</strong>
               <span>@saymonsayzzz</span>
             </span>
             <span class="cta__action" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M7 17L17 7" />
-                <path d="M9 7h8v8" />
-              </svg>
+              <img src="assets/img/icons/external-light.svg" alt="" width="18" height="18" />
             </span>
           </a>
         </div>
@@ -331,7 +253,7 @@
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="assets/js/i18n.js?v=fintech-1"></script>
-    <script src="assets/js/main.js?v=hero-scramble-2"></script>
+    <script src="assets/js/i18n.js?v=figma-stack-1"></script>
+    <script src="assets/js/main.js?v=figma-stack-1"></script>
   </body>
 </html>

@@ -218,7 +218,7 @@
   }
 
   function setupReveal() {
-    const nodes = document.querySelectorAll(".case-card, .case-section");
+    const nodes = document.querySelectorAll(".case-section");
     if (!nodes.length) return;
     if (!("IntersectionObserver" in window)) {
       nodes.forEach((n) => n.classList.add("is-in"));
@@ -236,6 +236,108 @@
       { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
     );
     nodes.forEach((n) => io.observe(n));
+  }
+
+  function clamp(n, min, max) {
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function setupCaseStack() {
+    const stack = document.querySelector(".cases--stack");
+    if (!stack) return;
+
+    const cards = [...stack.querySelectorAll(".case-card")];
+    if (cards.length < 2) return;
+
+    const mqMobile = window.matchMedia("(max-width: 767px)");
+    let raf = 0;
+    let active = true;
+
+    function canAnimate() {
+      return !prefersReducedMotion() && !mqMobile.matches;
+    }
+
+    function resetCards() {
+      cards.forEach((card) => {
+        card.style.transform = "";
+        card.style.filter = "";
+        card.style.opacity = "";
+      });
+    }
+
+    function updateStack() {
+      raf = 0;
+      if (!active || !canAnimate()) {
+        resetCards();
+        return;
+      }
+
+      const styles = getComputedStyle(stack);
+      const topBase = parseFloat(styles.getPropertyValue("--stack-top-base")) || 88;
+      const step = parseFloat(styles.getPropertyValue("--stack-step")) || 28;
+
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        if (!next) {
+          card.style.transform = "scale(1)";
+          card.style.filter = "brightness(1)";
+          card.style.opacity = "1";
+          return;
+        }
+
+        const stickyTop = topBase + i * step;
+        const nextTop = next.getBoundingClientRect().top;
+        // 0 = next card still below sticky slot; 1 = fully covering this card
+        const progress = clamp(1 - (nextTop - stickyTop) / (card.offsetHeight * 0.72), 0, 1);
+        const scale = 1 - progress * 0.055;
+        const brightness = 1 - progress * 0.14;
+
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+        card.style.filter = `brightness(${brightness.toFixed(4)})`;
+        card.style.opacity = "";
+      });
+    }
+
+    function onScroll() {
+      if (raf) return;
+      raf = requestAnimationFrame(updateStack);
+    }
+
+    function syncMode() {
+      const animate = canAnimate();
+      stack.classList.toggle("is-stack-fallback", mqMobile.matches && !prefersReducedMotion());
+      if (!animate) {
+        active = false;
+        resetCards();
+        return;
+      }
+      active = true;
+      updateStack();
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => {
+      syncMode();
+      onScroll();
+    });
+    if (typeof mqMobile.addEventListener === "function") {
+      mqMobile.addEventListener("change", syncMode);
+    } else if (typeof mqMobile.addListener === "function") {
+      mqMobile.addListener(syncMode);
+    }
+
+    // Keep sticky offsets even on mobile; only drop scale/dim there.
+    // If sticky clearly breaks (tiny viewport height vs card), fall back to list.
+    function checkStickyFit() {
+      if (!mqMobile.matches || prefersReducedMotion()) return;
+      const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+      const room = window.innerHeight - 72;
+      stack.classList.toggle("is-stack-fallback", tallest > room * 0.92);
+    }
+
+    window.addEventListener("resize", checkStickyFit);
+    checkStickyFit();
+    syncMode();
   }
 
   function setupHeader() {
@@ -391,6 +493,7 @@
     setupLangSwitch();
     setupCopyMail();
     setupReveal();
+    setupCaseStack();
     setupHeader();
     applyCommon();
     applyCasePage();
