@@ -14,16 +14,16 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/main.css?v=figma-stack-12" />
+    <link rel="stylesheet" href="assets/css/main.css?v=figma-stack-13" />
   </head>
   <body>
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href="index.html" data-i18n="brand">Семён Шевченко</a>
         <nav class="header-cases" aria-label="Кейсы">
-          <a href="#case-kassa" data-case-jump="kassa" data-i18n="navKassa">Касса</a>
-          <a href="#case-challenge" data-case-jump="challenge" data-i18n="navChallenge">Челлендж</a>
-          <a href="#case-partner" data-case-jump="partner" data-i18n="navPartner">Партнёры</a>
+          <button type="button" data-case-jump="kassa" data-i18n="navKassa">Касса</button>
+          <button type="button" data-case-jump="challenge" data-i18n="navChallenge">Челлендж</button>
+          <button type="button" data-case-jump="partner" data-i18n="navPartner">Партнёры</button>
         </nav>
         <div class="header-actions">
           <div class="lang-switch" role="group" aria-label="Language">
@@ -110,7 +110,7 @@
       </section>
 
       <section class="cases cases--stack" aria-label="Case studies">
-        <article class="case-card" id="case-kassa" style="--stack-index: 0">
+        <article class="case-card" data-case="kassa" style="--stack-index: 0">
           <div class="case-card__inner">
           <div class="case-card__body">
             <div class="case-card__copy">
@@ -123,16 +123,6 @@
                 Редизайн кассы трейдинговой платформы: вывод и история с первого экрана, депозит в
                 удобном порядке.
               </p>
-              <div class="metric-row">
-                <span class="metric-pill"
-                  ><b data-i18n="kassaMetric1">25,2% → 26,4%</b>
-                  <span data-i18n="kassaMetric1Label">1-й депозит · бренд 2</span></span
-                >
-                <span class="metric-pill"
-                  ><b data-i18n="kassaMetric2">15,5% → 25,0%</b>
-                  <span data-i18n="kassaMetric2Label">1-й депозит · бренд 1</span></span
-                >
-              </div>
             </div>
             <a class="case-study-btn" href="cases/kassa.html">
               <span data-i18n="caseStudy">Кейс</span>
@@ -149,31 +139,18 @@
           </div>
         </article>
 
-        <article class="case-card" id="case-challenge" style="--stack-index: 1">
+        <article class="case-card" data-case="challenge" style="--stack-index: 1">
           <div class="case-card__inner">
           <div class="case-card__body">
             <div class="case-card__copy">
-              <div class="case-card__heading">
-                <h2>
-                  <a class="case-card__title-link" href="cases/challenge.html" data-i18n="challengeTitle"
-                    >Серия, которую жалко прервать</a
-                  >
-                </h2>
-                <span class="badge" data-i18n="challengeBadge">В разработке</span>
-              </div>
+              <h2>
+                <a class="case-card__title-link" href="cases/challenge.html" data-i18n="challengeTitle"
+                  >Серия, которую жалко прервать</a
+                >
+              </h2>
               <p class="case-card__impact" data-i18n="challengeImpact">
                 Ежедневный челлендж с кешбеком: семидневная серия, награду нужно забирать самому.
               </p>
-              <div class="metric-row">
-                <span class="metric-pill"
-                  ><b data-i18n="challengeMetric1">9,8% → 13%</b>
-                  <span data-i18n="challengeMetric1Label">цель: торгуют 7 дней подряд</span></span
-                >
-                <span class="metric-pill"
-                  ><b data-i18n="challengeMetric2">4,5 → 5,5</b>
-                  <span data-i18n="challengeMetric2Label">цель: торговых дней в месяц</span></span
-                >
-              </div>
             </div>
             <a class="case-study-btn" href="cases/challenge.html">
               <span data-i18n="caseStudy">Кейс</span>
@@ -190,7 +167,7 @@
           </div>
         </article>
 
-        <article class="case-card" id="case-partner" style="--stack-index: 2">
+        <article class="case-card" data-case="partner" style="--stack-index: 2">
           <div class="case-card__inner">
           <div class="case-card__body">
             <div class="case-card__copy">
@@ -203,16 +180,6 @@
                 Редизайн Home кабинета партнёров: у новичков шаги и калькулятор, у опытных —
                 метрики.
               </p>
-              <div class="metric-row">
-                <span class="metric-pill"
-                  ><b data-i18n="partnerMetric1">87 → 109</b>
-                  <span data-i18n="partnerMetric1Label">партнёров с 1-м FTD / мес</span></span
-                >
-                <span class="metric-pill"
-                  ><b data-i18n="partnerMetric2">−22%</b>
-                  <span data-i18n="partnerMetric2Label">тикеты «что дальше?», цель −30%</span></span
-                >
-              </div>
             </div>
             <a class="case-study-btn" href="cases/partner.html">
               <span data-i18n="caseStudy">Кейс</span>
@@ -298,6 +265,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="assets/js/i18n.js?v=figma-stack-11"></script>
-    <script src="assets/js/main.js?v=figma-stack-12"></script>
+    <script src="assets/js/main.js?v=figma-stack-13"></script>
   </body>
 </html>

@@ -65,6 +65,11 @@
 
 html {
   scroll-behavior: auto;
+  overflow-anchor: none;
+}
+
+body {
+  overflow-anchor: none;
 }
 
 h1,
@@ -154,22 +159,28 @@ button {
   min-width: 0;
 }
 
-.header-cases a {
+.header-cases [data-case-jump] {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
+  font: inherit;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--muted);
   white-space: nowrap;
+  cursor: pointer;
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
-.header-cases a:hover {
+.header-cases [data-case-jump]:hover {
   color: var(--ink);
 }
 
-.header-cases a.is-active {
+.header-cases [data-case-jump].is-active {
   color: var(--ink);
   background: var(--surface);
 }
@@ -1180,7 +1191,7 @@ html.lang-switching .lang-fade-target {
     overflow-x: auto;
   }
 
-  .header-cases a {
+  .header-cases [data-case-jump] {
     padding: 5px 10px;
     font-size: 12px;
   }

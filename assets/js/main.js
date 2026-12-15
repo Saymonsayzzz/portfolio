@@ -355,7 +355,7 @@
     const links = [...nav.querySelectorAll("[data-case-jump]")];
     if (!links.length) return;
     const cards = links
-      .map((a) => document.getElementById(`case-${a.dataset.caseJump}`))
+      .map((el) => stack.querySelector(`.case-card[data-case="${el.dataset.caseJump}"]`))
       .filter(Boolean);
     if (!cards.length) return;
 
@@ -378,8 +378,19 @@
       });
     }
 
+    function clearCaseHash() {
+      if (!location.hash) return;
+      const clean = location.href.replace(/#.*$/, "");
+      try {
+        history.replaceState(null, "", clean);
+      } catch (err) {
+        /* file:// may reject replaceState */
+      }
+    }
+
     function jumpToIndex(i) {
       if (i < 0 || i >= cards.length) return;
+      clearCaseHash();
       refreshTops();
       const y = Math.max(0, Math.round(flowTops[i] - stickyTop(i)));
       const html = document.documentElement;
@@ -388,22 +399,19 @@
       html.style.scrollBehavior = "auto";
       body.style.scrollBehavior = "auto";
       html.style.overflowAnchor = "none";
+      body.style.overflowAnchor = "none";
       root.scrollTop = y;
       if (root !== body) body.scrollTop = y;
       window.scrollTo(0, y);
       window.dispatchEvent(new Event("scroll"));
-      window.requestAnimationFrame(() => {
-        html.style.overflowAnchor = "";
-        window.dispatchEvent(new Event("scroll"));
-      });
     }
 
     nav.addEventListener(
       "click",
       (e) => {
-        const a = e.target.closest("[data-case-jump]");
-        if (!a || !nav.contains(a)) return;
-        const i = links.indexOf(a);
+        const btn = e.target.closest("[data-case-jump]");
+        if (!btn || !nav.contains(btn)) return;
+        const i = links.indexOf(btn);
         if (i < 0) return;
         e.preventDefault();
         e.stopPropagation();
@@ -420,7 +428,7 @@
         if (y >= top - stickyTop(i)) current = i;
       });
       const inCases = y >= flowTops[0] - stickyTop(0) - 40;
-      links.forEach((a, i) => a.classList.toggle("is-active", inCases && i === current));
+      links.forEach((el, i) => el.classList.toggle("is-active", inCases && i === current));
     }
 
     window.addEventListener("scroll", updateActive, { passive: true });
@@ -428,15 +436,15 @@
       refreshTops();
       updateActive();
     });
+    window.addEventListener("hashchange", () => {
+      clearCaseHash();
+    });
     stack.querySelectorAll("img").forEach((img) => {
       if (!img.complete) img.addEventListener("load", refreshTops, { once: true });
     });
     refreshTops();
     updateActive();
-
-    const hash = (location.hash || "").replace(/^#/, "");
-    const hashIndex = cards.findIndex((card) => card.id === hash);
-    if (hashIndex >= 0) window.requestAnimationFrame(() => jumpToIndex(hashIndex));
+    clearCaseHash();
   }
 
   const SCRAMBLE_GLYPHS = {
