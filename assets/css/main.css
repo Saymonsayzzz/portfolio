@@ -445,7 +445,6 @@ html.lang-switching .lang-fade-target {
 
 .cases--stack {
   isolation: isolate;
-  padding-bottom: min(24vh, 200px);
 }
 
 .case-card {
@@ -476,21 +475,15 @@ html.lang-switching .lang-fade-target {
   z-index: calc(10 + var(--stack-index));
 }
 
-.case-card--image-right {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 544px);
-}
-
 .case-card__visual {
   position: relative;
   height: 320px;
   min-height: 320px;
   border-radius: 16px;
-  background: transparent;
+  background: #111;
   overflow: hidden;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding: 16px;
+  display: block;
+  padding: 0;
   color: inherit;
   border: none;
 }
@@ -511,8 +504,7 @@ html.lang-switching .lang-fade-target {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  border-radius: 12px;
-  box-shadow: var(--shadow-mock);
+  border-radius: 0;
 }
 
 .case-card__body {
@@ -521,13 +513,8 @@ html.lang-switching .lang-fade-target {
   justify-content: space-between;
   align-items: flex-start;
   min-height: 100%;
-  padding: 12px 0;
-  gap: 22px;
-}
-
-.case-card--image-right .case-card__body,
-.case-card--image-left .case-card__body {
   padding: 0;
+  gap: 22px;
 }
 
 .case-card__copy {
@@ -653,14 +640,14 @@ html.lang-switching .lang-fade-target {
 
 .footer__inner p {
   margin: 12px auto 0;
-  max-width: 378px;
+  max-width: 40ch;
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink-soft);
 }
 
 .footer .cta-stack {
-  margin-inline: auto;
+  margin: 28px auto 0;
 }
 
 .footer__bar {
@@ -959,13 +946,8 @@ html.lang-switching .lang-fade-target {
 }
 
 @media (max-width: 900px) {
-  .case-card,
-  .case-card--image-right {
+  .case-card {
     grid-template-columns: 1fr;
-  }
-
-  .case-card--image-right .case-card__visual {
-    order: -1;
   }
 
   .cases {
@@ -986,22 +968,19 @@ html.lang-switching .lang-fade-target {
     height: 240px;
     min-height: 240px;
     border-radius: 16px;
-    padding: 14px;
+    padding: 0;
   }
 
   .case-card__visual img {
     width: 100%;
     height: 100%;
-    border-radius: 10px;
-    transform: none;
-    box-shadow: none;
+    border-radius: 0;
   }
 
   .cases--stack {
     --stack-top-base: 72px;
     --stack-step: 18px;
     --stack-gap: 18px;
-    padding-bottom: min(16vh, 120px);
   }
 
   .case-hero {
@@ -1052,7 +1031,6 @@ html.lang-switching .lang-fade-target {
     --stack-top-base: 64px;
     --stack-step: 12px;
     --stack-gap: 14px;
-    padding-bottom: 8px;
   }
 
   .cases--stack.is-stack-fallback .case-card {
@@ -1139,7 +1117,7 @@ html.lang-switching .lang-fade-target {
   .case-card__visual {
     height: 200px;
     min-height: 200px;
-    padding: 12px;
+    padding: 0;
   }
 
   .footer {
