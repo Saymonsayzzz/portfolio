@@ -164,18 +164,7 @@ button {
 }
 
 .lang-switch__thumb {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  height: 32px;
-  width: 42px;
-  border-radius: var(--radius-pill);
-  background: var(--ink);
-  box-shadow: 0 6px 16px rgba(20, 20, 18, 0.16);
-  transform: translateX(0);
-  transition: transform 0.48s var(--ease);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .lang-switch button {
@@ -189,7 +178,7 @@ button {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--muted);
+  color: #9b9b97;
   background: transparent;
   transition: color 0.28s var(--ease);
   padding: 0;
@@ -198,7 +187,7 @@ button {
 
 .lang-switch button.is-active {
   background: transparent;
-  color: #fff;
+  color: #5c5c58;
 }
 
 .lang-fade-target {
@@ -318,11 +307,6 @@ html.lang-switching .lang-fade-target {
   font-size: clamp(17px, 2.4vw, 20px);
   line-height: 1.45;
   color: var(--ink-soft);
-}
-
-html.js .hero h1:not(.is-decode-on),
-html.js .hero-lead:not(.is-decode-on) {
-  visibility: hidden;
 }
 
 /* Scramble decode: unsettled glyphs dim, settled take parent color */
@@ -473,11 +457,12 @@ html.js .hero-lead:not(.is-decode-on) {
   align-items: stretch;
   padding: 28px 29px;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.66);
+  background: #f7f7f5;
   border: 1px solid rgba(22, 22, 22, 0.08);
   box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   transform: scale(var(--stack-scale));
   filter: brightness(var(--stack-bright, 1));
   transform-origin: center top;

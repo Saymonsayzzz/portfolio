@@ -457,22 +457,15 @@
     const token = ++scrambleToken;
     title.textContent = t("hello");
     lead.textContent = t("lead");
+    title.classList.add("is-decode-on");
+    lead.classList.add("is-decode-on");
 
-    const reveal = () => {
-      title.classList.add("is-decode-on");
-      lead.classList.add("is-decode-on");
-    };
-
-    if (prefersReducedMotion()) {
-      reveal();
-      return;
-    }
+    if (prefersReducedMotion()) return;
 
     const run = () => {
       if (token !== scrambleToken) return;
       title.textContent = t("hello");
       lead.textContent = t("lead");
-      reveal();
       const glyphs = SCRAMBLE_GLYPHS[lang] || SCRAMBLE_GLYPHS.en;
       decodeScramble([title, lead], glyphs, token);
     };
@@ -489,6 +482,5 @@
     setupHeader();
     applyCommon();
     applyCasePage();
-    playHeroScramble({ waitFonts: true });
   });
 })();
