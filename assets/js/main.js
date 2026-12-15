@@ -267,6 +267,11 @@
         card.style.transform = "";
         card.style.filter = "";
         card.style.opacity = "";
+        const inner = card.querySelector(".case-card__inner");
+        if (!inner) return;
+        inner.style.transform = "";
+        inner.style.filter = "";
+        inner.style.opacity = "";
       });
     }
 
@@ -376,24 +381,36 @@
     function jumpToIndex(i) {
       if (i < 0 || i >= cards.length) return;
       refreshTops();
-      const y = Math.max(0, flowTops[i] - stickyTop(i));
+      const y = Math.max(0, Math.round(flowTops[i] - stickyTop(i)));
       const html = document.documentElement;
-      const prev = html.style.scrollBehavior;
+      const body = document.body;
+      const root = document.scrollingElement || html;
       html.style.scrollBehavior = "auto";
+      body.style.scrollBehavior = "auto";
+      html.style.overflowAnchor = "none";
+      root.scrollTop = y;
+      if (root !== body) body.scrollTop = y;
       window.scrollTo(0, y);
-      html.style.scrollBehavior = prev;
       window.dispatchEvent(new Event("scroll"));
+      window.requestAnimationFrame(() => {
+        html.style.overflowAnchor = "";
+        window.dispatchEvent(new Event("scroll"));
+      });
     }
 
-    nav.addEventListener("click", (e) => {
-      const a = e.target.closest("[data-case-jump]");
-      if (!a || !nav.contains(a)) return;
-      const i = links.indexOf(a);
-      if (i < 0) return;
-      e.preventDefault();
-      e.stopPropagation();
-      jumpToIndex(i);
-    });
+    nav.addEventListener(
+      "click",
+      (e) => {
+        const a = e.target.closest("[data-case-jump]");
+        if (!a || !nav.contains(a)) return;
+        const i = links.indexOf(a);
+        if (i < 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        jumpToIndex(i);
+      },
+      true
+    );
 
     function updateActive() {
       if (!flowTops.length) refreshTops();

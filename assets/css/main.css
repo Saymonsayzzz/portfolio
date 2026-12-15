@@ -64,7 +64,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 h1,
@@ -474,11 +474,29 @@ html.lang-switching .lang-fade-target {
 
 .cases--stack {
   isolation: isolate;
+  overflow-anchor: none;
 }
 
 .case-card {
   --stack-index: 0;
   --stack-scale: 1;
+  --stack-bright: 1;
+  display: block;
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  scroll-margin-top: 0;
+}
+
+.cases--stack .case-card {
+  position: sticky;
+  top: calc(var(--stack-top-base) + (var(--stack-index) * var(--stack-step)));
+  z-index: calc(10 + var(--stack-index));
+}
+
+.case-card__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 544px);
   gap: 28px;
@@ -488,7 +506,6 @@ html.lang-switching .lang-fade-target {
   background: #f7f7f5;
   border: 1px solid rgba(22, 22, 22, 0.08);
   box-shadow: var(--shadow-card);
-  position: relative;
   overflow: hidden;
   isolation: isolate;
   transform: scale(var(--stack-scale));
@@ -496,13 +513,6 @@ html.lang-switching .lang-fade-target {
   transform-origin: center top;
   will-change: transform, filter;
   transition: box-shadow 0.35s var(--ease);
-  scroll-margin-top: calc(var(--header-h) + 12px);
-}
-
-.cases--stack .case-card {
-  position: sticky;
-  top: calc(var(--stack-top-base) + (var(--stack-index) * var(--stack-step)));
-  z-index: calc(10 + var(--stack-index));
 }
 
 .case-card__visual {
@@ -1025,17 +1035,14 @@ html.lang-switching .lang-fade-target {
 }
 
 @media (max-width: 900px) {
-  .case-card {
+  .case-card__inner {
     grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
   }
 
   .cases {
     width: min(1120px, calc(100% - 32px));
-  }
-
-  .case-card {
-    padding: 20px;
-    gap: 20px;
   }
 
   .case-card__body {
@@ -1116,12 +1123,16 @@ html.lang-switching .lang-fade-target {
   .cases--stack.is-stack-fallback .case-card {
     position: relative;
     top: auto !important;
+    z-index: auto;
+  }
+
+  .cases--stack.is-stack-fallback .case-card__inner {
     transform: none !important;
     filter: none !important;
     opacity: 1 !important;
     --stack-scale: 1 !important;
     --stack-bright: 1 !important;
-    z-index: auto;
+    will-change: auto;
   }
 }
 
@@ -1208,7 +1219,7 @@ html.lang-switching .lang-fade-target {
     width: calc(100% - 24px);
   }
 
-  .case-card {
+  .case-card__inner {
     padding: 16px;
     border-radius: 22px;
   }
@@ -1243,6 +1254,9 @@ html.lang-switching .lang-fade-target {
   .cases--stack .case-card {
     position: relative;
     top: auto !important;
+  }
+
+  .cases--stack .case-card__inner {
     transform: none !important;
     filter: none !important;
     opacity: 1 !important;
