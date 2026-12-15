@@ -6,8 +6,12 @@
   const caseDict = window.CASE_I18N || {};
 
   function detectLang() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "ru" || saved === "en") return saved;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "ru" || saved === "en") return saved;
+    } catch (err) {
+      /* file:// may block storage */
+    }
     const nav = (navigator.language || "en").toLowerCase();
     return nav.startsWith("ru") ? "ru" : "en";
   }
@@ -615,10 +619,9 @@
       lead.classList.add("is-decode-on");
     };
 
-    if (prefersReducedMotion()) {
-      reveal();
-      return;
-    }
+    reveal();
+
+    if (prefersReducedMotion()) return;
 
     const run = () => {
       if (token !== scrambleToken) return;
@@ -633,15 +636,42 @@
     else run();
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    setupLangSwitch();
-    setupCopyMail();
-    setupReveal();
-    setupCaseStack();
-    setupHeader();
-    setupCaseNav();
-    applyCommon();
-    applyCasePage();
-    playHeroScramble({ waitFonts: true });
-  });
+  function boot() {
+    try {
+      setupLangSwitch();
+    } catch (err) {}
+    try {
+      setupCopyMail();
+    } catch (err) {}
+    try {
+      setupReveal();
+    } catch (err) {}
+    try {
+      setupCaseStack();
+    } catch (err) {}
+    try {
+      setupHeader();
+    } catch (err) {}
+    try {
+      setupCaseNav();
+    } catch (err) {}
+    try {
+      applyCommon();
+      applyCasePage();
+    } catch (err) {}
+    try {
+      playHeroScramble({ waitFonts: true });
+    } catch (err) {
+      const title = document.querySelector(".hero h1");
+      const lead = document.querySelector(".hero-lead");
+      if (title) title.classList.add("is-decode-on");
+      if (lead) lead.classList.add("is-decode-on");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
