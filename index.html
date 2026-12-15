@@ -14,16 +14,49 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/main.css?v=figma-stack-14" />
+    <link rel="stylesheet" href="assets/css/main.css?v=figma-stack-15" />
+    <script>
+      function jumpToCase(name) {
+        var stack = document.querySelector(".cases--stack");
+        if (!stack) return false;
+        var cards = stack.querySelectorAll(".case-card");
+        var i = -1;
+        var n;
+        for (n = 0; n < cards.length; n++) {
+          if (cards[n].getAttribute("data-case") === name) {
+            i = n;
+            break;
+          }
+        }
+        if (i < 0) return false;
+        var st = window.getComputedStyle(stack);
+        var base = parseFloat(st.getPropertyValue("--stack-top-base")) || 88;
+        var step = parseFloat(st.getPropertyValue("--stack-step")) || 28;
+        var gap = parseFloat(st.rowGap || st.gap) || 0;
+        var top = stack.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0);
+        for (n = 0; n < i; n++) top += cards[n].offsetHeight + gap;
+        var y = Math.max(0, Math.round(top - (base + i * step)));
+        var html = document.documentElement;
+        var body = document.body;
+        var root = document.scrollingElement || html;
+        html.style.scrollBehavior = "auto";
+        if (body) body.style.scrollBehavior = "auto";
+        if (root) root.scrollTop = y;
+        html.scrollTop = y;
+        if (body) body.scrollTop = y;
+        window.scrollTo(0, y);
+        return true;
+      }
+    </script>
   </head>
   <body>
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href="index.html" data-i18n="brand">Семён Шевченко</a>
         <nav class="header-cases" aria-label="Кейсы">
-          <button type="button" data-case-jump="kassa" data-i18n="navKassa">Касса</button>
-          <button type="button" data-case-jump="challenge" data-i18n="navChallenge">Челлендж</button>
-          <button type="button" data-case-jump="partner" data-i18n="navPartner">Партнёры</button>
+          <button type="button" data-case-jump="kassa" data-i18n="navKassa" onclick="jumpToCase('kassa')">Касса</button>
+          <button type="button" data-case-jump="challenge" data-i18n="navChallenge" onclick="jumpToCase('challenge')">Челлендж</button>
+          <button type="button" data-case-jump="partner" data-i18n="navPartner" onclick="jumpToCase('partner')">Партнёры</button>
         </nav>
         <div class="header-actions">
           <div class="lang-switch" role="group" aria-label="Language">
@@ -265,6 +298,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="assets/js/i18n.js?v=figma-stack-11"></script>
-    <script src="assets/js/main.js?v=figma-stack-14"></script>
+    <script src="assets/js/main.js?v=figma-stack-15"></script>
   </body>
 </html>

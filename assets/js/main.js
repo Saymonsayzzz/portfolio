@@ -390,38 +390,34 @@
 
     function jumpToIndex(i) {
       if (i < 0 || i >= cards.length) return;
-      clearCaseHash();
-      refreshTops();
-      const y = Math.max(0, Math.round(flowTops[i] - stickyTop(i)));
-      const html = document.documentElement;
-      const body = document.body;
-      const root = document.scrollingElement || html;
-      html.style.scrollBehavior = "auto";
-      body.style.scrollBehavior = "auto";
-      html.style.overflowAnchor = "none";
-      body.style.overflowAnchor = "none";
-      root.scrollTop = y;
-      if (root !== body) body.scrollTop = y;
-      window.scrollTo(0, y);
+      const name = cards[i].getAttribute("data-case");
+      if (typeof window.jumpToCase === "function") window.jumpToCase(name);
+      else {
+        clearCaseHash();
+        refreshTops();
+        const y = Math.max(0, Math.round(flowTops[i] - stickyTop(i)));
+        const html = document.documentElement;
+        const body = document.body;
+        const root = document.scrollingElement || html;
+        html.style.scrollBehavior = "auto";
+        body.style.scrollBehavior = "auto";
+        root.scrollTop = y;
+        if (root !== body) body.scrollTop = y;
+        window.scrollTo(0, y);
+      }
       window.dispatchEvent(new Event("scroll"));
       const active = document.activeElement;
       if (active && nav.contains(active) && typeof active.blur === "function") active.blur();
-      if (typeof window.focus === "function") window.focus();
     }
 
-    nav.addEventListener(
-      "click",
-      (e) => {
-        const btn = e.target.closest("[data-case-jump]");
-        if (!btn || !nav.contains(btn)) return;
-        const i = links.indexOf(btn);
-        if (i < 0) return;
-        e.preventDefault();
-        e.stopPropagation();
-        jumpToIndex(i);
-      },
-      true
-    );
+    nav.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-case-jump]");
+      if (!btn || !nav.contains(btn)) return;
+      const name = btn.getAttribute("data-case-jump");
+      const i = cards.findIndex((card) => card.getAttribute("data-case") === name);
+      if (i < 0) return;
+      jumpToIndex(i);
+    });
 
     window.addEventListener(
       "wheel",
