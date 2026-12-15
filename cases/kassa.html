@@ -6,11 +6,16 @@
     <title>Касса · Semyon Shevchenko</title>
     <link rel="stylesheet" href="../assets/css/main.css?v=figma-stack-v2d" />
     <style>
-      /* Kassa mockups are cropped to the UI; wells clip, they don't add a black mat. */
+      /* Kassa mockups are cropped to the UI; wells clip, they don't add a black mat.
+         Comparison/grid shots keep square corners so corner labels aren't eaten. */
       .case-hero__visual,
       .media-block {
         background: transparent;
         border: 0;
+      }
+      .case-hero__visual,
+      .media-block--labels {
+        border-radius: 0;
       }
     </style>
   </head>
@@ -109,10 +114,10 @@
             <p data-case-i18n="s3Body"></p>
           </article>
         </div>
-        <figure class="media-block">
+        <figure class="media-block media-block--labels">
           <img src="../assets/img/cases/imported-kassa-04.jpg?v=crop-mat" alt="Amount step after method selection" loading="lazy" />
         </figure>
-        <figure class="media-block">
+        <figure class="media-block media-block--labels">
           <img src="../assets/img/cases/imported-kassa-16.jpg?v=crop-mat" alt="Cashier page overview" loading="lazy" />
         </figure>
       </section>
