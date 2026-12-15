@@ -345,7 +345,8 @@
 
   function setupCaseNav() {
     const nav = document.querySelector(".header-cases");
-    if (!nav) return;
+    const stack = document.querySelector(".cases--stack");
+    if (!nav || !stack) return;
     const links = [...nav.querySelectorAll("[data-case-jump]")];
     if (!links.length) return;
     const cards = links
@@ -355,40 +356,33 @@
 
     let flowTops = [];
 
-    function headerOffset() {
-      const header = document.querySelector(".site-header");
-      return header ? header.getBoundingClientRect().height : 64;
-    }
-
     function stickyTop(i) {
-      const root = document.querySelector(".cases--stack") || document.documentElement;
-      const styles = getComputedStyle(root);
+      const styles = getComputedStyle(stack);
       const base = parseFloat(styles.getPropertyValue("--stack-top-base")) || 88;
       const step = parseFloat(styles.getPropertyValue("--stack-step")) || 28;
       return base + i * step;
     }
 
-    function inFlowTop(el) {
-      const marker = document.createElement("div");
-      marker.setAttribute("aria-hidden", "true");
-      marker.style.cssText = "height:0;margin:0;padding:0;border:0;overflow:hidden";
-      el.parentNode.insertBefore(marker, el);
-      const top = marker.getBoundingClientRect().top + window.scrollY;
-      marker.remove();
-      return top;
-    }
-
     function refreshTops() {
-      flowTops = cards.map(inFlowTop);
+      const gap = parseFloat(getComputedStyle(stack).rowGap || getComputedStyle(stack).gap) || 0;
+      let y = stack.getBoundingClientRect().top + window.scrollY;
+      flowTops = cards.map((card, i) => {
+        const top = y;
+        y += card.offsetHeight + (i < cards.length - 1 ? gap : 0);
+        return top;
+      });
     }
 
-    function scrollToIndex(i) {
-      if (i < 0 || i >= flowTops.length) return;
+    function jumpToIndex(i) {
+      if (i < 0 || i >= cards.length) return;
+      refreshTops();
       const y = Math.max(0, flowTops[i] - stickyTop(i));
-      window.scrollTo({
-        top: y,
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-      });
+      const html = document.documentElement;
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo(0, y);
+      html.style.scrollBehavior = prev;
+      window.dispatchEvent(new Event("scroll"));
     }
 
     nav.addEventListener("click", (e) => {
@@ -397,12 +391,12 @@
       const i = links.indexOf(a);
       if (i < 0) return;
       e.preventDefault();
-      if (history.replaceState) history.replaceState(null, "", a.getAttribute("href"));
-      scrollToIndex(i);
+      e.stopPropagation();
+      jumpToIndex(i);
     });
 
     function updateActive() {
-      if (!flowTops.length) return;
+      if (!flowTops.length) refreshTops();
       const y = window.scrollY + 8;
       let current = 0;
       flowTops.forEach((top, i) => {
@@ -417,12 +411,15 @@
       refreshTops();
       updateActive();
     });
+    stack.querySelectorAll("img").forEach((img) => {
+      if (!img.complete) img.addEventListener("load", refreshTops, { once: true });
+    });
     refreshTops();
     updateActive();
 
     const hash = (location.hash || "").replace(/^#/, "");
     const hashIndex = cards.findIndex((card) => card.id === hash);
-    if (hashIndex >= 0) window.requestAnimationFrame(() => scrollToIndex(hashIndex));
+    if (hashIndex >= 0) window.requestAnimationFrame(() => jumpToIndex(hashIndex));
   }
 
   const SCRAMBLE_GLYPHS = {
