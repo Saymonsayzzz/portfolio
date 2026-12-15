@@ -451,7 +451,7 @@ html.lang-switching .lang-fade-target {
   --stack-index: 0;
   --stack-scale: 1;
   display: grid;
-  grid-template-columns: minmax(0, 536px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 544px);
   gap: 28px;
   align-items: stretch;
   padding: 28px;
@@ -965,6 +965,7 @@ html.lang-switching .lang-fade-target {
   }
 
   .case-card__visual {
+    order: -1;
     height: 240px;
     min-height: 240px;
     border-radius: 16px;
