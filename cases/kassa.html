@@ -4,7 +4,62 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Касса · Semyon Shevchenko</title>
-    <link rel="stylesheet" href="../assets/css/main.css?v=mobile-reg.ru-1" />
+    <link rel="stylesheet" href="../assets/css/main.css?v=figma-stack-v2d" />
+    <style>
+      /* Kassa mockups are cropped to the UI; wells clip, they don't add a black mat.
+         Comparison/grid shots keep square corners so corner labels aren't eaten. */
+      .case-hero {
+        text-align: left;
+      }
+      .case-hero__visual,
+      .media-block {
+        background: transparent;
+        border: 0;
+      }
+      .media-block--labels {
+        border-radius: 0;
+      }
+      .kassa-compare {
+        display: grid;
+        gap: 22px;
+      }
+      .kassa-compare__label {
+        margin: 0 0 10px;
+        font-size: 13px;
+        letter-spacing: 0.01em;
+        color: var(--muted);
+      }
+      .kassa-compare__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        align-items: start;
+      }
+      .kassa-compare__grid figure {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        overflow: clip;
+        background: transparent;
+        box-shadow: var(--shadow-soft);
+      }
+      .kassa-compare__grid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+      @media (max-width: 900px) {
+        .kassa-compare__grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body data-case="kassa">
     <header class="site-header">
@@ -12,6 +67,7 @@
         <a class="brand" href="../index.html" data-i18n="brand">Семён Шевченко</a>
         <div class="header-actions">
           <div class="lang-switch" role="group" aria-label="Language">
+            <span class="lang-switch__thumb" aria-hidden="true"></span>
             <button type="button" data-lang="ru" class="is-active">RU</button>
             <button type="button" data-lang="en">EN</button>
           </div>
@@ -32,8 +88,65 @@
 
     <main>
       <section class="case-hero">
-        <div class="case-hero__visual">
-          <img src="../assets/img/cases/imported-kassa-03.jpg" alt="Cashier deposit methods modal" />
+        <div class="kassa-compare">
+          <div class="kassa-compare__group">
+            <p class="kassa-compare__label" data-case-i18n="compareBefore">Было</p>
+            <div class="kassa-compare__grid">
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-before-deposit.webp?v=owner-6"
+                  width="880"
+                  height="572"
+                  alt="Old cashier: deposit methods"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-before-amount.webp?v=owner-6"
+                  width="880"
+                  height="572"
+                  alt="Old cashier: choose amount"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-before-cashier.webp?v=owner-6"
+                  width="880"
+                  height="572"
+                  alt="Old cashier: processing deposit"
+                />
+              </figure>
+            </div>
+          </div>
+          <div class="kassa-compare__group">
+            <p class="kassa-compare__label" data-case-i18n="compareAfter">Стало</p>
+            <div class="kassa-compare__grid">
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-after-methods.webp?v=owner-6"
+                  width="880"
+                  height="550"
+                  alt="New cashier: methods, tabs, and repeat deposit"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-after-binance.webp?v=owner-6"
+                  width="880"
+                  height="550"
+                  alt="New cashier: Binance Pay amount step"
+                />
+              </figure>
+              <figure>
+                <img
+                  src="../assets/img/cases/kassa-after-done.webp?v=owner-6"
+                  width="880"
+                  height="550"
+                  alt="New cashier: payment completed"
+                />
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -57,7 +170,7 @@
         <h2 data-case-i18n="overviewTitle"></h2>
         <p data-case-i18n="overviewBody"></p>
         <figure class="media-block">
-          <img src="../assets/img/cases/imported-kassa-01.jpg" alt="Three tabs: deposit, withdrawal, history" loading="lazy" />
+          <img src="../assets/img/cases/imported-kassa-01.jpg?v=crop-mat" alt="Three tabs: deposit, withdrawal, history" loading="lazy" />
         </figure>
       </section>
 
@@ -67,7 +180,7 @@
         <p data-case-i18n="challengeBody"></p>
         <p class="quote" data-case-i18n="quote"></p>
         <figure class="media-block">
-          <img src="../assets/img/cases/imported-kassa-08.jpg" alt="Legacy cashier deposit-only state" loading="lazy" />
+          <img src="../assets/img/cases/imported-kassa-08.jpg?v=crop-mat" alt="Legacy cashier deposit-only state" loading="lazy" />
         </figure>
       </section>
 
@@ -100,17 +213,18 @@
             <p data-case-i18n="s3Body"></p>
           </article>
         </div>
-        <figure class="media-block">
-          <img src="../assets/img/cases/imported-kassa-04.jpg" alt="Amount step after method selection" loading="lazy" />
+        <figure class="media-block media-block--labels">
+          <img src="../assets/img/cases/imported-kassa-04.jpg?v=crop-mat" alt="Amount step after method selection" loading="lazy" />
         </figure>
-        <figure class="media-block">
-          <img src="../assets/img/cases/imported-kassa-16.jpg" alt="Cashier page overview" loading="lazy" />
+        <figure class="media-block media-block--labels">
+          <img src="../assets/img/cases/imported-kassa-16.jpg?v=crop-mat" alt="Cashier page overview" loading="lazy" />
         </figure>
       </section>
 
       <section class="case-section">
         <p class="eyebrow" data-case-i18n="resultsEyebrow">Результаты</p>
         <h2 data-case-i18n="resultsTitle"></h2>
+        <p class="results-note" data-case-i18n="resultsNote"></p>
         <div class="stat-grid">
           <article class="stat-card">
             <b data-case-i18n="m1"></b>
@@ -214,7 +328,7 @@
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="../assets/js/i18n.js?v=fintech-1"></script>
-    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/i18n.js?v=figma-stack-12"></script>
+    <script src="../assets/js/main.js?v=figma-stack-v2b"></script>
   </body>
 </html>
