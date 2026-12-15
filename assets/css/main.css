@@ -507,6 +507,10 @@ html.lang-switching .lang-fade-target {
   border-radius: 0;
 }
 
+.case-card__visual--kassa img {
+  object-position: center center;
+}
+
 .case-card__body {
   display: flex;
   flex-direction: column;
