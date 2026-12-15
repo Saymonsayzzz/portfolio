@@ -558,6 +558,18 @@ html.lang-switching .lang-fade-target {
   width: 100%;
 }
 
+.case-card__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 10px;
+}
+
+.case-card__heading h2 {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
 .case-card__body h2 {
   margin: 0;
   font-size: clamp(24px, 3vw, 32px);
@@ -601,7 +613,7 @@ html.lang-switching .lang-fade-target {
 }
 
 .metric-row {
-  margin-top: 18px;
+  margin-top: 2px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -609,17 +621,50 @@ html.lang-switching .lang-fade-target {
 
 .metric-pill {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
+  gap: 4px 6px;
+  max-width: 100%;
   padding: 8px 12px;
-  border-radius: 999px;
+  border-radius: 18px;
   background: var(--surface);
   font-size: 13px;
+  line-height: 1.35;
+  white-space: normal;
 }
 
 .metric-pill b {
   font-size: 15px;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.metric-pill span {
+  min-width: 0;
+  flex: 1 1 8rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.results-note {
+  margin: 0 0 20px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .case-study-btn {
