@@ -518,6 +518,7 @@ html.lang-switching .lang-fade-target {
   border: 1px solid rgba(22, 22, 22, 0.08);
   box-shadow: var(--shadow-card);
   overflow: hidden;
+  overflow: clip;
   isolation: isolate;
   transform: scale(var(--stack-scale));
   filter: brightness(var(--stack-bright, 1));
@@ -533,6 +534,7 @@ html.lang-switching .lang-fade-target {
   border-radius: 16px;
   background: #111;
   overflow: hidden;
+  overflow: clip;
   display: block;
   padding: 0;
   color: inherit;

@@ -404,6 +404,9 @@
       if (root !== body) body.scrollTop = y;
       window.scrollTo(0, y);
       window.dispatchEvent(new Event("scroll"));
+      const active = document.activeElement;
+      if (active && nav.contains(active) && typeof active.blur === "function") active.blur();
+      if (typeof window.focus === "function") window.focus();
     }
 
     nav.addEventListener(
@@ -418,6 +421,25 @@
         jumpToIndex(i);
       },
       true
+    );
+
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || e.defaultPrevented) return;
+        const over = e.target && e.target.closest && e.target.closest(".cases--stack, .site-header");
+        if (!over) return;
+        const root = document.scrollingElement || document.documentElement;
+        const dy =
+          e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+        if (!dy) return;
+        const max = Math.max(0, root.scrollHeight - window.innerHeight);
+        const next = Math.max(0, Math.min(max, root.scrollTop + dy));
+        if (next === root.scrollTop) return;
+        e.preventDefault();
+        root.scrollTop = next;
+      },
+      { passive: false, capture: true }
     );
 
     function updateActive() {
