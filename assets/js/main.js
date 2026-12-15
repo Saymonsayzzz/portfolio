@@ -253,21 +253,30 @@
     let raf = 0;
     let active = true;
 
-    function canAnimate() {
-      return !prefersReducedMotion() && !mqMobile.matches;
+    function canScale() {
+      return active && !prefersReducedMotion() && !mqMobile.matches;
     }
 
     function resetCards() {
       cards.forEach((card) => {
+        card.style.removeProperty("--stack-scale");
+        card.style.removeProperty("--stack-bright");
         card.style.transform = "";
         card.style.filter = "";
         card.style.opacity = "";
       });
     }
 
+    function stickyFits() {
+      if (!mqMobile.matches || prefersReducedMotion()) return true;
+      const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+      const room = window.innerHeight - 72;
+      return tallest <= room * 0.92;
+    }
+
     function updateStack() {
       raf = 0;
-      if (!active || !canAnimate()) {
+      if (!canScale()) {
         resetCards();
         return;
       }
@@ -279,22 +288,20 @@
       cards.forEach((card, i) => {
         const next = cards[i + 1];
         if (!next) {
-          card.style.transform = "scale(1)";
-          card.style.filter = "brightness(1)";
-          card.style.opacity = "1";
+          card.style.setProperty("--stack-scale", "1");
+          card.style.setProperty("--stack-bright", "1");
           return;
         }
 
         const stickyTop = topBase + i * step;
         const nextTop = next.getBoundingClientRect().top;
-        // 0 = next card still below sticky slot; 1 = fully covering this card
+        // 0 = next card still below this sticky slot; 1 = fully covering it
         const progress = clamp(1 - (nextTop - stickyTop) / (card.offsetHeight * 0.72), 0, 1);
-        const scale = 1 - progress * 0.055;
-        const brightness = 1 - progress * 0.14;
+        const scale = 1 - progress * 0.055; // ~0.945 when covered
+        const bright = 1 - progress * 0.12;
 
-        card.style.transform = `scale(${scale.toFixed(4)})`;
-        card.style.filter = `brightness(${brightness.toFixed(4)})`;
-        card.style.opacity = "";
+        card.style.setProperty("--stack-scale", scale.toFixed(4));
+        card.style.setProperty("--stack-bright", bright.toFixed(4));
       });
     }
 
@@ -304,39 +311,24 @@
     }
 
     function syncMode() {
-      const animate = canAnimate();
-      stack.classList.toggle("is-stack-fallback", mqMobile.matches && !prefersReducedMotion());
-      if (!animate) {
-        active = false;
+      const fallback = mqMobile.matches && !prefersReducedMotion() && !stickyFits();
+      stack.classList.toggle("is-stack-fallback", fallback);
+      active = !prefersReducedMotion() && !fallback;
+      if (!canScale()) {
         resetCards();
         return;
       }
-      active = true;
       updateStack();
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => {
-      syncMode();
-      onScroll();
-    });
+    window.addEventListener("resize", syncMode);
     if (typeof mqMobile.addEventListener === "function") {
       mqMobile.addEventListener("change", syncMode);
     } else if (typeof mqMobile.addListener === "function") {
       mqMobile.addListener(syncMode);
     }
 
-    // Keep sticky offsets even on mobile; only drop scale/dim there.
-    // If sticky clearly breaks (tiny viewport height vs card), fall back to list.
-    function checkStickyFit() {
-      if (!mqMobile.matches || prefersReducedMotion()) return;
-      const tallest = Math.max(...cards.map((c) => c.offsetHeight));
-      const room = window.innerHeight - 72;
-      stack.classList.toggle("is-stack-fallback", tallest > room * 0.92);
-    }
-
-    window.addEventListener("resize", checkStickyFit);
-    checkStickyFit();
     syncMode();
   }
 
